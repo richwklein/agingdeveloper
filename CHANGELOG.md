@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.15.7](https://github.com/richwklein/agingdeveloper/compare/v6.15.6...v6.15.7) (2026-11-30)
+
+
+### Miscellaneous Chores
+
+* **quote:** add weekly quote for November 30, 2026 ([#1111](https://github.com/richwklein/agingdeveloper/issues/1111)) ([c47267e](https://github.com/richwklein/agingdeveloper/commit/c47267ecd47dd11b4aa7501e4d6ce43a9b0643d7))
+
 ## [6.15.6](https://github.com/richwklein/agingdeveloper/compare/v6.15.5...v6.15.6) (2026-11-23)
 
 
