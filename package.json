@@ -4,7 +4,7 @@
   "description": "The personal site of Richard Klein",
   "version": "6.15.6",
   "type": "module",
-  "packageManager": "pnpm@10.24.0",
+  "packageManager": "pnpm@11.29.0",
   "scripts": {
     "clean": "rm -rf .astro dist node_modules",
     "upgrade:astro": "npx @astrojs/upgrade",

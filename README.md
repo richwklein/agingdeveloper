@@ -143,7 +143,8 @@ Tests are built using `vitest`. Any new components should have unit tests for it
 
 ## Dependency refresh
 
-Use the pinned toolchain (`asdf install`), then run `pnpm update` and review the
+Update the asdf pnpm plugin with `asdf plugin update pnpm` before running
+`asdf install` for pnpm 11. Then run `pnpm update` and review the
 manifest and lockfile diff. Respect the five-day minimum release age and keep
 TypeScript on version 6 until its dependents support a newer major. Run
 `pnpm install --frozen-lockfile`, `pnpm run verify`, and `pnpm run test:coverage`.
