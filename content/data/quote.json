@@ -1,5 +1,16 @@
 [
   {
+    "id": "dc0096f7-61b3-487b-9cf8-ff9970ff5f14",
+    "text": "Not all those who wander are lost.",
+    "author": "J.R.R. Tolkien",
+    "chalked": "2026-11-30",
+    "source": {
+      "title": "The Fellowship of the Ring",
+      "type": "book",
+      "year": 1954
+    }
+  },
+  {
     "id": "02372525-9d32-47d3-a7a1-bb0d827ed9c5",
     "text": "Gratitude turns what we have into enough.",
     "author": "Aesop",
