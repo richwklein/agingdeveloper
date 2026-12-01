@@ -1,3 +1,7 @@
 # Must match `cooldown.default-days` in .github/dependabot.yml. Dependabot
 # enforces that window as pnpm's minimumReleaseAge when it re-resolves.
 minimumReleaseAge: 7200
+allowBuilds:
+  'esbuild@0.28.1': false
+  'netlify-cli@27.19.0': false
+  'unix-dgram@2.0.7': false
