@@ -150,6 +150,26 @@ TypeScript on version 6 until its dependents support a newer major. Run
 `pnpm install --frozen-lockfile`, `pnpm run verify`, and `pnpm run test:coverage`.
 Commit the approved manifest and lockfile together.
 
+### Weekly lockfile refresh
+
+The workflow runs Mondays at 09:17 UTC and supports manual dispatch. It
+refreshes only `pnpm-lock.yaml` using the pinned Corepack pnpm, a seven-day
+release-age window, and no dependency scripts. It preserves manifest ranges
+and the TypeScript hold. The release bot needs its GitHub App installed with
+repository contents and pull-request write permissions and the
+`RELEASE_BOT_CLIENT_ID` and `RELEASE_BOT_PRIVATE_KEY` secrets configured.
+
+The equivalent generation command is:
+
+```sh
+corepack pnpm update --lockfile-only --ignore-scripts --no-save --depth Infinity --minimum-release-age 10080
+```
+
+Review the lockfile and any new install-script versions, and require normal CI
+before merging. This whole-lock refresh complements the grouped Dependabot
+version and security pull requests and keeps their existing schedules and
+cooldowns in place.
+
 ## Disclaimers
 
 This code has been cleaned up and improved using Large Language Models (LLMs) to ensure better readability, maintainability, and functionality. Please review the code and test it in your environment before using it in production.
