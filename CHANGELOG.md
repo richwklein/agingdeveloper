@@ -1,5 +1,14 @@
 # Changelog
 
+## [6.15.8](https://github.com/richwklein/agingdeveloper/compare/v6.15.7...v6.15.8) (2026-12-03)
+
+
+### Miscellaneous Chores
+
+* **deps:** bump github/codeql-action from 4.39.3 to 4.39.5 in the third-party-actions group across 1 directory ([#1107](https://github.com/richwklein/agingdeveloper/issues/1107)) ([f00efb8](https://github.com/richwklein/agingdeveloper/commit/f00efb80f2b41b24c4fd842a48926e62bfc5b092))
+* **deps:** refresh lockfile ([#1118](https://github.com/richwklein/agingdeveloper/issues/1118)) ([7f406d5](https://github.com/richwklein/agingdeveloper/commit/7f406d5b15df8fbcfdae3ad990e8a87882442d20))
+* **deps:** upgrade pnpm to 11.29.0 ([#1113](https://github.com/richwklein/agingdeveloper/issues/1113)) ([360e6b3](https://github.com/richwklein/agingdeveloper/commit/360e6b31efa39905e9b67b32ed2c1eec62498b04))
+
 ## [6.15.7](https://github.com/richwklein/agingdeveloper/compare/v6.15.6...v6.15.7) (2026-11-30)
 
 
