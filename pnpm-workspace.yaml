@@ -3,5 +3,5 @@
 minimumReleaseAge: 7200
 allowBuilds:
   'esbuild@0.28.1': false
-  'netlify-cli@27.19.0': false
+  netlify-cli: false
   'unix-dgram@2.0.7': false
