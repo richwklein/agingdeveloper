@@ -1,5 +1,16 @@
 [
   {
+    "id": "8f92e330-e311-46c8-9d31-0d4d972cdc99",
+    "text": "I will honour Christmas in my heart, and try to keep it all the year.",
+    "author": "Charles Dickens",
+    "chalked": "2026-12-08",
+    "source": {
+      "title": "A Christmas Carol",
+      "type": "book",
+      "year": 1843
+    }
+  },
+  {
     "id": "dc0096f7-61b3-487b-9cf8-ff9970ff5f14",
     "text": "Not all those who wander are lost.",
     "author": "J.R.R. Tolkien",
