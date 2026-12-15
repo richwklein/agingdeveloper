@@ -1,0 +1,117 @@
+---
+title: 'A 200 response can still be the wrong article'
+description: 'A small Chrome fixture shows how an archive fallback and a wrong canonical URL can survive a status-only smoke test.'
+author: zuch-huang
+featured:
+  image: archive-fallback.png
+tags:
+  - browsers
+  - publishing
+  - automation
+  - playwright
+category: development
+published: '2026-12-15'
+---
+
+You finish publishing your release notes and send the link to the person who asked for them. They see an archive page at the exact URL you sent. Your smoke check saw HTTP 200 and marked the publish as healthy. Both observations can be true when a host serves an archive fallback at the requested path.
+
+For a useful publishing check, give the script a way to recognize the article. I used the expected heading and the canonical URL. The heading answers what the visitor sees. The canonical URL checks a separate promise about where you want search engines and link tools to identify that content.
+
+## Compare three responses at the same address
+
+The sample sends three synthetic responses to the same page URL in Chrome. Playwright supplies the responses locally, so there is no staging server to start and no real account to sign in to.
+
+| Response body                            | Final path               | HTTP | Passes the content check |
+| ---------------------------------------- | ------------------------ | ---- | ------------------------ |
+| Archive page, with archive canonical     | `/notes/weekly-release/` | 200  | No                       |
+| Expected heading, with archive canonical | `/notes/weekly-release/` | 200  | No                       |
+| Expected heading and article canonical   | `/notes/weekly-release/` | 200  | Yes                      |
+
+The second case is easy to miss in a visual check. The visitor reads the right heading, but the page metadata still points at the archive. Check the canonical only when your publishing policy specifies what it should be. Product variants, translated pages, or syndicated copies may legitimately name different canonical URLs.
+
+## Reproduce the experiment
+
+Save the listing as `check-article.cjs` in a scratch directory with Node.js and Google Chrome installed. Install Playwright with `npm install playwright`, then run `node check-article.cjs`. The fixture expects the first two checks to fail and the third to pass. The optional screenshot argument writes an image of the archive response for comparison.
+
+```js
+const assert = require("node:assert/strict");
+const { chromium } = require("playwright");
+const origin = "https://static-fixture.example.test";
+const path = "/notes/weekly-release/";
+const title = "Weekly release notes";
+
+async function readArticle(context, variant, screenshot) {
+  const page = await context.newPage();
+  try {
+    await page.route(origin + "/**", route => {
+      const isArticle = variant !== "archive-fallback";
+      const canonical = variant === "published" ? origin + path : origin + "/notes/";
+      const heading = isArticle ? title : "Notes archive";
+      return route.fulfill({
+        status: 200,
+        contentType: "text/html",
+        body: `<!doctype html><html lang="en">
+<head><meta charset="utf-8"><title>${heading}</title><link rel="canonical" href="${canonical}">
+<style>body{font:22px Georgia,serif;margin:9vh auto;max-width:35rem;padding:1rem;color:#152538;background:#f7f5ee}
+main{border-top:4px solid #315b74;padding-top:1.4rem}h1{font-size:2.6rem;margin:.6rem 0}p{line-height:1.6}
+small{font:14px system-ui;text-transform:uppercase;letter-spacing:.1em;color:#315b74}</style>
+</head><body><main><small>Static publishing fixture</small><h1>${heading}</h1>
+<p>${isArticle ? "Notes for the latest public release." : "Browse all published notes."}</p></main></body></html>`,
+      });
+    });
+    const response = await page.goto(origin + path);
+    const observed = {
+      status: response.status(),
+      finalPath: new URL(page.url()).pathname,
+      heading: await page.getByRole("heading", { level: 1 }).textContent(),
+      canonicalPath: new URL(await page.locator('link[rel="canonical"]').getAttribute("href")).pathname,
+    };
+    if (screenshot) await page.screenshot({ path: screenshot });
+    return {
+      ...observed,
+      pass: observed.status === 200 && observed.finalPath === path &&
+        observed.heading === title && observed.canonicalPath === path,
+    };
+  } finally {
+    await page.close();
+  }
+}
+
+async function main() {
+  const endpoint = process.env.ARTICLE_LAB_CDP;
+  const browser = endpoint
+    ? await chromium.connectOverCDP(endpoint, { noDefaults: true, timeout: 18000 })
+    : await chromium.launch({ channel: "chrome" });
+  try {
+    const context = endpoint ? browser.contexts()[0] : await browser.newContext({viewport: {width: 1120, height: 630}});
+    const archive = await readArticle(context, "archive-fallback", process.argv[2]);
+    const wrongCanonical = await readArticle(context, "wrong-canonical");
+    const published = await readArticle(context, "published");
+    for (const row of [archive, wrongCanonical, published]) {
+      assert.equal(row.status, 200);
+      assert.equal(row.finalPath, path);
+    }
+    assert.equal(archive.heading, "Notes archive");
+    assert.equal(archive.pass, false);
+    assert.equal(wrongCanonical.heading, title);
+    assert.equal(wrongCanonical.pass, false);
+    assert.equal(published.pass, true);
+    console.log(JSON.stringify({ archive, wrongCanonical, published }, null, 2));
+  } finally {
+    await browser.close();
+  }
+}
+
+main().catch(error => {
+  console.error(process.env.ARTICLE_LAB_CDP ? "Hosted fixture failed" : error);
+  process.exitCode = 1;
+});
+```
+
+## Use the check at release time
+
+Choose an article URL from the release you are testing and record its visible heading and expected canonical. Open that exact URL with a fresh profile and confirm the page before marking it public. Save the actual heading and canonical in the release log, alongside the HTTP status. If a check fails, that evidence helps you distinguish a rewrite, a content mistake, and a metadata mistake without relying on what appeared in your regular browsing profile.
+
+If you are doing the first check by hand, open the public URL in a fresh Chrome profile. I also used a [temporary hosted Chrome opened inside the current browser tab](https://cloudbrowser.tv/browser-in-browser) for the signed-out walkthrough. Check the address bar and visible heading there. Inspect the canonical in DevTools or in the automated check. I work on Cloudbrowser, which supplied the hosted environment, and used Codex to help prepare and verify the fixture and article.
+
+The experiment uses one local Chrome and one disposable hosted Chrome, both against the same controlled responses. Its results cover the content and metadata of those fixture responses.

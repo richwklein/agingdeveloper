@@ -28,5 +28,22 @@
     ],
     "published": "2020-01-27",
     "modified": "2026-10-17"
+  },
+  {
+    "id": "zuch-huang",
+    "name": "Zuch Huang",
+    "givenName": "Zuch",
+    "familyName": "Huang",
+    "email": "21292149+laotoutou@users.noreply.github.com",
+    "avatar": "../image/zuch-huang.jpg",
+    "tagline": "Browser automation and web tooling",
+    "bio": "Zuch Huang works on Cloudbrowser and writes practical notes about browser workflows and testing.",
+    "socials": [
+      {
+        "name": "Github",
+        "url": "https://github.com/laotoutou"
+      }
+    ],
+    "published": "2026-12-15"
   }
 ]
