@@ -1,5 +1,16 @@
 [
   {
+    "id": "93a6be0e-f4c3-4e51-b3df-469613575975",
+    "text": "Maybe Christmas doesn't come from a store. Maybe Christmas, perhaps, means a little bit more!",
+    "author": "Dr. Seuss",
+    "chalked": "2026-12-21",
+    "source": {
+      "title": "How the Grinch Stole Christmas!",
+      "type": "book",
+      "year": 1957
+    }
+  },
+  {
     "id": "bd1a203e-5640-4f28-bb68-4e7dc28cc728",
     "text": "Finish each day and be done with it. You have done what you could.",
     "author": "Ralph Waldo Emerson",
