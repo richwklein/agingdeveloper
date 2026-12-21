@@ -2,7 +2,7 @@
   "name": "agingdeveloper",
   "private": true,
   "description": "The personal site of Richard Klein",
-  "version": "6.15.9",
+  "version": "6.15.10",
   "type": "module",
   "packageManager": "pnpm@11.29.0",
   "scripts": {

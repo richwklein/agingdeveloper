@@ -1,5 +1,15 @@
 # Changelog
 
+## [6.15.10](https://github.com/richwklein/agingdeveloper/compare/v6.15.9...v6.15.10) (2026-12-21)
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump the other-dependencies group across 1 directory with 2 updates ([#1140](https://github.com/richwklein/agingdeveloper/issues/1140)) ([36d40c1](https://github.com/richwklein/agingdeveloper/commit/36d40c15ec0e743db820020fff8182d09af67e6b))
+* **deps:** bump the third-party-actions group with 3 updates ([#1133](https://github.com/richwklein/agingdeveloper/issues/1133)) ([a9b0a65](https://github.com/richwklein/agingdeveloper/commit/a9b0a655f9b9adcd64f95e213897cedb3a3e5e68))
+* **deps:** refresh lockfile ([#1131](https://github.com/richwklein/agingdeveloper/issues/1131)) ([d0ff59d](https://github.com/richwklein/agingdeveloper/commit/d0ff59d10c9f09b168dcee45555f5df009a173f5))
+* **quote:** add weekly quote for December 21, 2026 ([#1137](https://github.com/richwklein/agingdeveloper/issues/1137)) ([b1b5f5e](https://github.com/richwklein/agingdeveloper/commit/b1b5f5e183f857f977607e9779ce1851b34ce319))
+
 ## [6.15.9](https://github.com/richwklein/agingdeveloper/compare/v6.15.8...v6.15.9) (2026-12-14)
 
 
