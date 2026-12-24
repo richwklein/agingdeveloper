@@ -1,3 +1,6 @@
 # Prerendered endpoints lose their Response headers, so Netlify would serve this as application/xml.
 /atom.xml
   Content-Type: application/atom+xml; charset=utf-8
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
