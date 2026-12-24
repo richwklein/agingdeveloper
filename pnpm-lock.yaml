@@ -102,8 +102,8 @@ importers:
         specifier: ^4.1.2
         version: 4.1.2
       netlify-cli:
-        specifier: ^27.19.0
-        version: 27.29.0(@types/node@26.6.12)(bare-buffer@3.7.4)(picomatch@4.0.7)(supports-color@11.0.0)(unstorage@1.17.6(@netlify/blobs@11.1.13(supports-color@11.0.0)))
+        specifier: ^27.31.0
+        version: 27.31.0(@types/node@26.6.12)(bare-buffer@3.7.4)(picomatch@4.0.7)(supports-color@11.0.0)(unstorage@1.17.6(@netlify/blobs@11.1.13(supports-color@11.0.0)))
       prettier:
         specifier: ^3.10.1
         version: 3.10.3
@@ -117,8 +117,8 @@ importers:
         specifier: ^1.5.0
         version: 1.5.0
       sanitize-html:
-        specifier: ^2.18.2
-        version: 2.18.2
+        specifier: ^2.19.0
+        version: 2.19.0
       sharp:
         specifier: ^0.35.5
         version: 0.35.6(@types/node@26.6.12)
@@ -1318,6 +1318,10 @@ packages:
     resolution: {integrity: sha512-ktKk+FSVx2lefMnHiGzdghoE9zv8LtYpvtzOTv5tBGTs43KesMEJRcVmrFRo+VMWcN+FKG5K2zNhKLVPmm9hVw==}
     engines: {node: '>=22.12.0'}
 
+  '@netlify/api@15.1.8':
+    resolution: {integrity: sha512-4aoMblN026ngtUWO67pCBGR5/KLPcEumrDmPy8y9Sk9m3K/8ZvIhsYtbNPLaQh/t88KrMWnftMVRG8gn12NFLw==}
+    engines: {node: '>=22.12.0'}
+
   '@netlify/binary-info@1.0.1':
     resolution: {integrity: sha512-MdgRjnCAd0BtKBoS4nOoT7fXXkkJUwqtZtUKHILK9iL/PQGhPkgnWarUJFs94pl+2zQzaTjo9pAZfMp1ajmrUQ==}
 
@@ -1503,6 +1507,10 @@ packages:
   '@netlify/open-api@2.66.0':
     resolution: {integrity: sha512-iwpvnlL2N4PNa0iR5Qfy8dUwHdgUWbthrimG3dKQg8VS3+XxLg4G2axzcxJOvdgDNIOS1BKTjhlHMarq0SMKVA==}
     engines: {node: '>=14.8.0'}
+
+  '@netlify/open-api@3.2.0':
+    resolution: {integrity: sha512-ZPl+JI1E/tCnDck57fD1SfDGYoflTkeOpAMe8C8HTJW0KLifjX5C0fDprBhlE5XtC3xvk+s83ELb/3jZSN/Isw==}
+    engines: {node: '>=22.13.0'}
 
   '@netlify/opentelemetry-utils@4.0.1':
     resolution: {integrity: sha512-E5rxsA7vv8QCXl/RMNxi+dCDMGgjI3SeucPIZd7HF1GV7Yy1V1hCLggznv0EsolLfNw9GIoBrI5ea5XOjOgrEg==}
@@ -4546,8 +4554,8 @@ packages:
     resolution: {integrity: sha512-7W0vV3rqv5tokqkBAFV1LbR7HPOWzXQDpDgEuib/aJ1jsZZx6x3c2mBI+TJhJzOhkGeaLbCKEHXEXLfirtG2JA==}
     engines: {node: '>=18'}
 
-  launder@1.7.2:
-    resolution: {integrity: sha512-DLg3HPnHUfBi5/MxMLmJD12dmlMpFEC2HgMW6vkZ/9JR0RU00kXoRGvDxAvFmdO0o610OA77i4FgNTLucmhDVg==}
+  launder@1.7.3:
+    resolution: {integrity: sha512-kE4KCI7mOKfeDxgKVX6UqQPvl23sh2cUNiLi6L/9pmUvYn7TzyjahFfzcVWKhasGk/qU93fXmUZCU0Bg3kYYWw==}
 
   lazystream@1.0.1:
     resolution: {integrity: sha512-b94GiNHQNy6JNTrt5w6zNyffMrNkXZb3KTkCZJb2V1xaEGCk093vkZ2jk3tpaeP33/OiXC+WvK9AxUebnf5nbw==}
@@ -5132,8 +5140,8 @@ packages:
     resolution: {integrity: sha512-DLMUFnyCrRAncRJhDC2yNbSTcpEukp+nczID/na3XdIHQFokPveK69xel642cQHgUGszctsOSeCePqPpY25W6Q==}
     engines: {node: '>= 10'}
 
-  netlify-cli@27.29.0:
-    resolution: {integrity: sha512-dmk5CQa5xm3M2oSveZ03NqXOrh+TxjYq5NZxQBwuHoe8nPxP0Vwy58B4YdN5zTFT/wJdXVnbDHu8S9UXxM7DbQ==}
+  netlify-cli@27.31.0:
+    resolution: {integrity: sha512-LoIqzhCe9tA6CVoM59RVvInGDt5DqW60wwybc32dDlbej4rmPN710N58pdlakyCEJwVDNyd/5rSKbvdlc2bg3g==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -5424,9 +5432,6 @@ packages:
   parse-ms@4.0.0:
     resolution: {integrity: sha512-TXfryirbmq34y8QBwgqCVLi+8oA3oWx2eAnSn62ITyEhEYaWRlVZ2DvMM9eZbMs/RfxPu/PK/aBLyGj4IrqMHw==}
     engines: {node: '>=18'}
-
-  parse-srcset@1.0.2:
-    resolution: {integrity: sha512-/2qh0lav6CmI15FzA3i/2Bzk2zCgQhGMkvhOhKNcBVQ1ldgpbfiNTVslmooUmWJcADi1f1kIeynbDRVzNlfR6Q==}
 
   parse5@8.1.1:
     resolution: {integrity: sha512-EcR/6WDcU7b2N3vQSxKALCk9lXGtUMQxXio008OEMBE0kavu/7JLfBEeFPzi43nMqVDSbEn3QCK+BMCc9zO//w==}
@@ -6048,8 +6053,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sanitize-html@2.18.2:
-    resolution: {integrity: sha512-LTQVNHBeKB5qIae9x2J2Fw68ORnES++8vzYaG7DFT8P4GVCJFeHffHnRUzf5Mrxfx+4GweIvMRqkBPHHodaVNg==}
+  sanitize-html@2.19.0:
+    resolution: {integrity: sha512-CUjy2wAlFkmPZ3R3oXDHBlKi6wRjvxnA8eb/uoU3Z78t3q+9MQfTS9EjcFZZ/J6ezHcP2ckGsngneYzCcwuh3Q==}
     engines: {node: '>=22.12.0'}
 
   sass-formatter@0.8.0:
@@ -8371,6 +8376,12 @@ snapshots:
       node-fetch: 3.3.2
       picoquery: 2.5.0
 
+  '@netlify/api@15.1.8':
+    dependencies:
+      '@netlify/open-api': 3.2.0
+      node-fetch: 3.3.2
+      picoquery: 2.5.0
+
   '@netlify/binary-info@1.0.1': {}
 
   '@netlify/blobs@11.1.13(supports-color@11.0.0)':
@@ -8694,6 +8705,8 @@ snapshots:
       '@netlify/local-functions-proxy-win32-x64': 1.1.2
 
   '@netlify/open-api@2.66.0': {}
+
+  '@netlify/open-api@3.2.0': {}
 
   '@netlify/opentelemetry-utils@4.0.1(@opentelemetry/api@1.9.1)':
     dependencies:
@@ -12087,7 +12100,7 @@ snapshots:
     dependencies:
       package-json: 10.0.1
 
-  launder@1.7.2:
+  launder@1.7.3:
     dependencies:
       dayjs: 1.11.23
 
@@ -12903,12 +12916,12 @@ snapshots:
 
   neotraverse@1.0.2: {}
 
-  netlify-cli@27.29.0(@types/node@26.6.12)(bare-buffer@3.7.4)(picomatch@4.0.7)(supports-color@11.0.0)(unstorage@1.17.6(@netlify/blobs@11.1.13(supports-color@11.0.0))):
+  netlify-cli@27.31.0(@types/node@26.6.12)(bare-buffer@3.7.4)(picomatch@4.0.7)(supports-color@11.0.0)(unstorage@1.17.6(@netlify/blobs@11.1.13(supports-color@11.0.0))):
     dependencies:
       '@fastify/static': 10.1.12
       '@inquirer/prompts': 8.8.2(@types/node@26.6.12)
       '@netlify/ai': 1.0.4
-      '@netlify/api': 15.1.7
+      '@netlify/api': 15.1.8
       '@netlify/blobs': 11.1.13(supports-color@11.0.0)
       '@netlify/build': 37.11.0(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(bare-buffer@3.7.4)(picomatch@4.0.7)
       '@netlify/build-info': 11.3.1
@@ -13343,8 +13356,6 @@ snapshots:
       vfile: 6.0.3
 
   parse-ms@4.0.0: {}
-
-  parse-srcset@1.0.2: {}
 
   parse5@8.1.1:
     dependencies:
@@ -14043,13 +14054,12 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sanitize-html@2.18.2:
+  sanitize-html@2.19.0:
     dependencies:
       escape-string-regexp: 4.0.0
       htmlparser2: 12.0.0
       is-plain-object: 5.1.0
-      launder: 1.7.2
-      parse-srcset: 1.0.2
+      launder: 1.7.3
       postcss: 8.5.35
 
   sass-formatter@0.8.0:
