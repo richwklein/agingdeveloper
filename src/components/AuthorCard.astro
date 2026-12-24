@@ -42,7 +42,9 @@ const loading = lazy ? 'lazy' : 'eager'
     />
     <div class:list={['px-4 pt-3 pb-2']}>
       <h4 class:list={['text-fg-light text-lg leading-snug font-medium']}>{author.data.name}</h4>
-      <p class:list={['text-md text-fg-main leading-relaxed md:text-lg']}>{author.data.tagline}</p>
+      <p class:list={['text-base text-fg-main leading-relaxed md:text-lg']}>
+        {author.data.tagline}
+      </p>
     </div>
   </div>
 </LinkInternal>
