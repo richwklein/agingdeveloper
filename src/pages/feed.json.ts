@@ -4,7 +4,7 @@
 import { feedInfo, getFeed } from '@utils/feed'
 import type { APIRoute } from 'astro'
 
-const info = feedInfo.find((f) => f.id === 'feed')
+const info = feedInfo.find((f) => f.id === 'json')
 if (!info) {
   throw new Error('Json feed info not found')
 }

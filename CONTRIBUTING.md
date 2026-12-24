@@ -48,6 +48,7 @@ Guest articles can't promote the author's own products or services, or their emp
 ## Code guidelines
 
 - Tests use [Vitest](https://vitest.dev/). New components need unit tests, with a [snapshot test](https://vitest.dev/guide/snapshot.html) as the minimum. Give each logic branch its own unit test.
+- When you register a component on the article page's `<Content components>` in `src/pages/article/[id].astro`, consider whether it should also go in the feed's component map in `src/utils/feed.ts`. Components left out render with MDX defaults in the RSS, Atom, and JSON feeds.
 - Icons come from [Bootstrap Icons](https://icon-sets.iconify.design/bi/) through iconify.
 - VS Code is the main editor. The checked-in [`.vscode/settings.json`](./.vscode/settings.json) formats with Prettier on save and applies ESLint fixes, and [`.vscode/extensions.json`](./.vscode/extensions.json) lists the recommended extensions.
 - After editing source or content, run `pnpm run lint:fix` and `pnpm run format:fix`. For larger changes, run `pnpm run verify`, which runs the same checks as CI.
