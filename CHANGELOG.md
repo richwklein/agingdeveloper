@@ -1,5 +1,42 @@
 # Changelog
 
+## [6.16.0](https://github.com/richwklein/agingdeveloper/compare/v6.15.10...v6.16.0) (2026-12-24)
+
+
+### Features
+
+* add native cross-document view transitions ([#1158](https://github.com/richwklein/agingdeveloper/issues/1158)) ([8d77cc0](https://github.com/richwklein/agingdeveloper/commit/8d77cc086c6f18dba2c05e6cf5d78b9deb928afc))
+* refresh popular articles and unify sidebar article lists ([#1154](https://github.com/richwklein/agingdeveloper/issues/1154)) ([6c7af25](https://github.com/richwklein/agingdeveloper/commit/6c7af251a081e11cd3c5ad54e81d6ec89ce2c31d))
+
+
+### Bug Fixes
+
+* replace no-op text-md class with text-base ([#1151](https://github.com/richwklein/agingdeveloper/issues/1151)) ([699e896](https://github.com/richwklein/agingdeveloper/commit/699e896b8cbc887a36acaecbfd8bd42400b7107d))
+* serve immutable cache headers for /_astro assets ([#1152](https://github.com/richwklein/agingdeveloper/issues/1152)) ([01291ff](https://github.com/richwklein/agingdeveloper/commit/01291ff4d7e40a5032813a75649db73e54983d13))
+
+
+### Performance Improvements
+
+* use Astro responsive images and fix blur placeholders ([#1153](https://github.com/richwklein/agingdeveloper/issues/1153)) ([49ba564](https://github.com/richwklein/agingdeveloper/commit/49ba564e2448c878833f69ccdca2904264c8b17a))
+
+
+### Code Refactoring
+
+* render feed content with the Astro Container API ([#1155](https://github.com/richwklein/agingdeveloper/issues/1155)) ([a802e9b](https://github.com/richwklein/agingdeveloper/commit/a802e9b97d1c7e15b0b7c50934c08447be1f5c77))
+* replace custom CSS and config with built-in Tailwind and Astro equivalents ([#1159](https://github.com/richwklein/agingdeveloper/issues/1159)) ([1666ab2](https://github.com/richwklein/agingdeveloper/commit/1666ab2a34f4f8cda9da0c37c5836a9914715bb4))
+
+
+### Documentation
+
+* refresh README and expand contributing guide ([#1144](https://github.com/richwklein/agingdeveloper/issues/1144)) ([e477d98](https://github.com/richwklein/agingdeveloper/commit/e477d9821840c7c791c93307cdb8a1a46d19caea))
+* update guest author guidance and add a no-promotion policy ([#1143](https://github.com/richwklein/agingdeveloper/issues/1143)) ([6577f10](https://github.com/richwklein/agingdeveloper/commit/6577f10681869f6a446669bcede93cd6ba495702))
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump the other-dependencies group across 1 directory with 2 updates ([#1157](https://github.com/richwklein/agingdeveloper/issues/1157)) ([b447b7b](https://github.com/richwklein/agingdeveloper/commit/b447b7bd0a69a334338baa8ddf8400697dab0a2a))
+* **deps:** bump the third-party-actions group with 4 updates ([#1141](https://github.com/richwklein/agingdeveloper/issues/1141)) ([681bcb8](https://github.com/richwklein/agingdeveloper/commit/681bcb8894ae8800edc57baedaf0c135fabbe5ce))
+
 ## [6.15.10](https://github.com/richwklein/agingdeveloper/compare/v6.15.9...v6.15.10) (2026-12-21)
 
 
