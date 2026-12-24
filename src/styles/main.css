@@ -99,6 +99,11 @@ body > header {
   view-transition-name: site-header;
 }
 
+/* Transition groups paint in DOM order, so the sticky header's z-index does not carry over. */
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+
 ::view-transition-group(*.article-image) {
   overflow: clip;
   border-radius: var(--radius-md);
