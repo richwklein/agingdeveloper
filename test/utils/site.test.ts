@@ -18,6 +18,4 @@ describe('getSiteById', () => {
   test('that it throws if site is not found', async () => {
     await expect(getSiteById('nonexistent')).rejects.toThrow('Site nonexistent is required')
   })
-
-  test.todo('that it replaces the origin on local')
 })

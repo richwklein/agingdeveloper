@@ -17,7 +17,7 @@ interface Props {
   writeCount: number
 }
 
-const { author, site, writeCount } = Astro.props
+const { author, writeCount } = Astro.props
 
 const modifiedDate = author.data.modified || author.data.published
 const socials = author.data.socials || []
@@ -41,7 +41,7 @@ const socials = author.data.socials || []
         userInteractionCount: writeCount,
       },
       description: author.data.tagline,
-      image: buildUrl(author.data.avatar.src, site.data.origin),
+      image: buildUrl(author.data.avatar.src),
       sameAs: socials.map((social) => {
         return social.url
       }),

@@ -1,4 +1,4 @@
-import Pagniation from '@components/Pagniation.astro'
+import Pagination from '@components/Pagination.astro'
 import type { Page } from 'astro'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { beforeAll, describe, expect, test } from 'vitest'
@@ -29,7 +29,7 @@ describe('pagination', () => {
 
   const render = async (page: Page, className?: string) => {
     const container = await AstroContainer.create()
-    return await container.renderToString(Pagniation, {
+    return await container.renderToString(Pagination, {
       props: {
         page: page,
         class: className,

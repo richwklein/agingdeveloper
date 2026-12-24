@@ -4,7 +4,7 @@
  */
 import ArticleGrid from '@components/ArticleGrid.astro'
 import BreadcrumbHeader from '@components/BreadcrumbHeader.astro'
-import Pagniation from '@components/Pagniation.astro'
+import Pagination from '@components/Pagination.astro'
 import BreadcrumbJson from '@components/seo/BreadcrumbJson.astro'
 import CollectionJson from '@components/seo/CollectionJson.astro'
 import SeoBasic from '@components/seo/SeoBasic.astro'
@@ -62,5 +62,5 @@ const path = `/article/archive-${page.currentPage}`
     tail={page.currentPage.toString()}
   />
   <ArticleGrid articles={page.data} />
-  <Pagniation page={page} class:list={['mt-4']} />
+  <Pagination page={page} class:list={['mt-4']} />
 </Layout>

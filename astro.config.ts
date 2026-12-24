@@ -3,18 +3,16 @@ import mdx from '@astrojs/mdx'
 import netlify from '@astrojs/netlify'
 import sitemap from '@astrojs/sitemap'
 import tailwindcss from '@tailwindcss/vite'
-import { defineConfig, envField } from 'astro/config'
+import { defineConfig, envField, fontProviders } from 'astro/config'
 import icon from 'astro-icon'
 
 import { remarkExcerpt } from './src/utils/excerpt.ts'
-import { localNpmFontProvider } from './src/utils/localNpmFontProvider.ts'
 import { remarkReadTime } from './src/utils/readTime.ts'
 
 const siteUrl =
-  process.env.SITE_ORIGIN ??
-  (process.env.DEPLOY_CONTEXT === 'production'
-    ? 'https://agingdeveloper.com'
-    : 'http://localhost:4321')
+  !process.env.DEPLOY_CONTEXT || process.env.DEPLOY_CONTEXT === 'dev'
+    ? 'http://localhost:4321'
+    : 'https://agingdeveloper.com'
 
 // https://astro.build/config
 export default defineConfig({
@@ -22,25 +20,25 @@ export default defineConfig({
   build: { format: 'file' },
   fonts: [
     {
-      provider: localNpmFontProvider(),
+      provider: fontProviders.npm({ remote: false }),
       name: 'Noto Sans Georgian',
       cssVariable: '--font-noto-sans-georgian',
       options: { package: '@fontsource/noto-sans-georgian' },
     },
     {
-      provider: localNpmFontProvider(),
+      provider: fontProviders.npm({ remote: false }),
       name: 'Noto Serif Georgian',
       cssVariable: '--font-noto-serif-georgian',
       options: { package: '@fontsource/noto-serif-georgian' },
     },
     {
-      provider: localNpmFontProvider(),
+      provider: fontProviders.npm({ remote: false }),
       name: 'Fira Code',
       cssVariable: '--font-fira-code',
       options: { package: '@fontsource/fira-code' },
     },
     {
-      provider: localNpmFontProvider(),
+      provider: fontProviders.npm({ remote: false }),
       name: 'Gaegu',
       cssVariable: '--font-gaegu',
       options: { package: '@fontsource/gaegu' },
@@ -53,11 +51,6 @@ export default defineConfig({
         context: 'server',
         default: 'dev',
       }),
-      SITE_ORIGIN: envField.string({
-        access: 'public',
-        context: 'server',
-        default: siteUrl,
-      }),
       ANALYTICS_TRACKING_ID: envField.string({
         access: 'public',
         context: 'client',
@@ -66,9 +59,12 @@ export default defineConfig({
     },
   },
   experimental: { contentIntellisense: true },
-  markdown: { processor: unified({ remarkPlugins: [remarkReadTime, remarkExcerpt] }) },
+  markdown: {
+    processor: unified({ remarkPlugins: [remarkReadTime, remarkExcerpt] }),
+    shikiConfig: { wrap: true },
+  },
   output: 'static',
-  prefetch: true,
+  prefetch: { prefetchAll: true, defaultStrategy: 'hover' },
   image: {
     layout: 'constrained',
     responsiveStyles: false,

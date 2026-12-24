@@ -65,7 +65,7 @@ describe('layout', () => {
     expect(html).toContain('href="http://localhost:4321/feed.json"')
     expect(html).not.toContain('href="/_astro/chalkboard.jpg"')
     expect(html).toContain('<meta name="description" content="SEO slot description" />')
-    expect(html).toContain('<main class="container mx-auto px-4 xl:max-w-(--breakpoint-xl)"')
+    expect(html).toContain('<main class="container mx-auto grow px-4 xl:max-w-(--breakpoint-xl)"')
     expect(html).toContain('<p>Layout body content</p>')
   })
 

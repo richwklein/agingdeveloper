@@ -3,6 +3,8 @@ import { beforeEach, describe, expect, test, vi } from 'vitest'
 
 import FeedArticle from '../fixtures/feed-article.mdx'
 
+const SITE = import.meta.env.SITE
+
 const { mockGetArticles, mockGetDefaultSite, mockGetImage } = vi.hoisted(() => {
   return {
     mockGetArticles: vi.fn(),
@@ -46,7 +48,6 @@ describe('getFeed', () => {
         title: 'Mock Feed Title',
         tagline: 'Mock Feed Tagline',
         category: 'mock-category-1',
-        origin: 'https://feed.example.com',
         avatar: { src: './site-avatar.jpg' },
         icon: { src: './site-icon.jpg' },
       },
@@ -83,9 +84,7 @@ describe('getFeed', () => {
 
     expect(item.content_html).toContain('<p>Mock feed description</p>')
     expect(item.content_html).toContain('<img')
-    expect(item.content_html).toContain(
-      'src="https://feed.example.com/_mock/_astro/featured-image.jpg"'
-    )
+    expect(item.content_html).toContain(`src="${SITE}/_mock/_astro/featured-image.jpg"`)
     expect(item.content_html).toContain('alt="Jane Photographer"')
     expect(item.content_html).toContain('Image by')
     expect(item.content_html).toContain('href="https://images.example.com/jane"')
@@ -93,9 +92,7 @@ describe('getFeed', () => {
     expect(item.content_html).toContain('<p>Intro paragraph.</p>')
 
     const descriptionIndex = item.content_html.indexOf('<p>Mock feed description</p>')
-    const imageIndex = item.content_html.indexOf(
-      'src="https://feed.example.com/_mock/_astro/featured-image.jpg"'
-    )
+    const imageIndex = item.content_html.indexOf(`src="${SITE}/_mock/_astro/featured-image.jpg"`)
     const bodyIndex = item.content_html.indexOf('<p>Intro paragraph.</p>')
 
     expect(descriptionIndex).toBeGreaterThanOrEqual(0)
@@ -113,7 +110,7 @@ describe('getFeed', () => {
     expect(content).not.toContain('<Alert')
     expect(content).toMatch(/<pre style="[^"]*background-color:/)
     expect(content).toMatch(/<span style="color:/)
-    expect(content).toContain('href="https://feed.example.com/article/mock-feed-article#section"')
+    expect(content).toContain(`href="${SITE}/article/mock-feed-article#section"`)
     expect(content).not.toContain('class=')
     expect(content).not.toContain('data-')
     expect(content).not.toContain('role=')
@@ -125,7 +122,7 @@ describe('getFeed', () => {
   test('sets the JSON feed_url from the feed links', async () => {
     const feed = await getFeed()
 
-    expect(JSON.parse(feed.json1()).feed_url).toBe('https://feed.example.com/feed.json')
+    expect(JSON.parse(feed.json1()).feed_url).toBe(`${SITE}/feed.json`)
   })
 
   test('replaces iframe embeds with links to the video', async () => {
@@ -164,15 +161,15 @@ describe('getFeed', () => {
     const json = JSON.parse(feed.json1())
     const item = json.items[0]
 
-    expect(item.content_html).toContain('src="https://feed.example.com/_astro/inline-image.jpg"')
-    expect(item.content_html).toContain('href="https://feed.example.com/about"')
-    expect(item.image).toBe('https://feed.example.com/_mock/_astro/featured-image.jpg?fm=jpg')
+    expect(item.content_html).toContain(`src="${SITE}/_astro/inline-image.jpg"`)
+    expect(item.content_html).toContain(`href="${SITE}/about"`)
+    expect(item.image).toBe(`${SITE}/_mock/_astro/featured-image.jpg?fm=jpg`)
     expect(item.author.name).toBe('Mock Name 1')
   })
 
   test('serves the enclosure as a JPEG at a different URL than the inline image', async () => {
     const feed = await getFeed()
-    const enclosureUrl = 'https://feed.example.com/_mock/_astro/featured-image.jpg?fm=jpg'
+    const enclosureUrl = `${SITE}/_mock/_astro/featured-image.jpg?fm=jpg`
 
     const rssEnclosure = feed.rss2().match(/<enclosure[^>]*>/)?.[0] ?? ''
     const atomEnclosure = renderAtom(feed).match(/<link rel="enclosure"[^>]*>/)?.[0] ?? ''
@@ -213,18 +210,16 @@ describe('getFeed', () => {
     const json = JSON.parse(feed.json1())
     const item = json.items[0]
 
-    expect(item.image).toBe('https://feed.example.com/_mock/_astro/featured-image.jpg?v=123&fm=jpg')
+    expect(item.image).toBe(`${SITE}/_mock/_astro/featured-image.jpg?v=123&fm=jpg`)
 
-    const escapedUrl = 'https://feed.example.com/_mock/_astro/featured-image.jpg?v=123&amp;fm=jpg'
+    const escapedUrl = `${SITE}/_mock/_astro/featured-image.jpg?v=123&amp;fm=jpg`
     const rssEnclosure = feed.rss2().match(/<enclosure[^>]*>/)?.[0] ?? ''
     const atomEnclosure = renderAtom(feed).match(/<link rel="enclosure"[^>]*>/)?.[0] ?? ''
     expect(rssEnclosure).toContain(`url="${escapedUrl}"`)
     expect(rssEnclosure).toContain('type="image/jpeg"')
     expect(atomEnclosure).toContain(`href="${escapedUrl}"`)
     expect(atomEnclosure).toContain('type="image/jpeg"')
-    expect(item.content_html).toContain(
-      'src="https://feed.example.com/_astro/inline-image.jpg?v=999"'
-    )
+    expect(item.content_html).toContain(`src="${SITE}/_astro/inline-image.jpg?v=999"`)
   })
 })
 

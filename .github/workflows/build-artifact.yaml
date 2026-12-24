@@ -46,7 +46,6 @@ jobs:
     env:
       ANALYTICS_TRACKING_ID: ${{ vars.ANALYTICS_TRACKING_ID }}
       DEPLOY_CONTEXT: ${{ inputs.deploy-context }}
-      SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
     outputs:
       artifact-name: ${{ steps.artifact.outputs.artifact_name }}
       artifact-path: ${{ steps.artifact.outputs.artifact_path }}

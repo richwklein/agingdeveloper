@@ -23,7 +23,7 @@ interface Props {
   site: CollectionEntry<'site'>
 }
 
-const { name, path, items, site } = Astro.props
+const { name, path, items } = Astro.props
 ---
 
 <script
@@ -33,7 +33,7 @@ const { name, path, items, site } = Astro.props
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: name,
-    url: buildUrl(path, site.data.origin),
+    url: buildUrl(path),
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: items.length,
@@ -42,7 +42,7 @@ const { name, path, items, site } = Astro.props
           '@type': 'ListItem',
           position: index + 1,
           name: item.name,
-          url: buildUrl(item.path, site.data.origin),
+          url: buildUrl(item.path),
         }
       }),
     },

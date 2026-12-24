@@ -28,8 +28,8 @@ describe('linkInternal', () => {
     expect(link).toContain('data-link="internal"')
   })
 
-  test('that it has a data-astro-prefetch', async () => {
-    expect(link).toContain('data-astro-prefetch="hover"')
+  test('that it does not set a data-astro-prefetch', async () => {
+    expect(link).not.toContain('data-astro-prefetch')
   })
 
   test('that it targets self', async () => {

@@ -13,11 +13,11 @@ const manifest = {
   short_name: site.data.title,
   description: site.data.tagline,
   categories: [site.data.category],
-  start_url: buildUrl('', site.data.origin),
+  start_url: buildUrl(''),
   display: 'browser',
   background_color: site.data.background,
   theme_color: site.data.theme,
-  scope: buildUrl('', site.data.origin),
+  scope: buildUrl(''),
   icons: [
     { src: '/icons/favicon.ico', sizes: '48x48', type: 'image/x-icon' },
     { src: '/icons/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
