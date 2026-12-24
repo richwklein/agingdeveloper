@@ -119,6 +119,6 @@ describe('layout', () => {
   test('leaves the chalkboard font to the pages that use it', async () => {
     const html = await render()
 
-    expect(html).not.toContain('Walter Turncoat')
+    expect(html).not.toContain('Schoolbell')
   })
 })

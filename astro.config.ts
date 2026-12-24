@@ -41,9 +41,9 @@ export default defineConfig({
     },
     {
       provider: localNpmFontProvider(),
-      name: 'Walter Turncoat',
-      cssVariable: '--font-walter-turncoat',
-      options: { package: '@fontsource/walter-turncoat' },
+      name: 'Schoolbell',
+      cssVariable: '--font-schoolbell',
+      options: { package: '@fontsource/schoolbell' },
     },
   ],
   env: {
