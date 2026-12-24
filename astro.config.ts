@@ -41,9 +41,9 @@ export default defineConfig({
     },
     {
       provider: localNpmFontProvider(),
-      name: 'Schoolbell',
-      cssVariable: '--font-schoolbell',
-      options: { package: '@fontsource/schoolbell' },
+      name: 'Architects Daughter',
+      cssVariable: '--font-architects-daughter',
+      options: { package: '@fontsource/architects-daughter' },
     },
   ],
   env: {

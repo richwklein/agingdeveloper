@@ -29,6 +29,9 @@ importers:
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0(jiti@2.7.0)(supports-color@11.0.0))
+      '@fontsource/architects-daughter':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/fira-code':
         specifier: ^5.3.0
         version: 5.3.1
@@ -38,9 +41,6 @@ importers:
       '@fontsource/noto-serif-georgian':
         specifier: ^5.3.0
         version: 5.3.2
-      '@fontsource/schoolbell':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@iconify-json/bi':
         specifier: ^1.2.7
         version: 1.2.7
@@ -797,6 +797,9 @@ packages:
   '@fastify/static@10.1.12':
     resolution: {integrity: sha512-D0pmf8OgurIsKiIjxC8ZJP/bCYnUSAiU6PS/se/6Me63UoliAu8FqrzDRX8FdgJMqFMXy45ISlfUZ1Gi6AJnqA==}
 
+  '@fontsource/architects-daughter@5.3.1':
+    resolution: {integrity: sha512-MZaRD6W5oQ7r+d9AfR2xQwQLmP+Z67XPYEU/IEJlMGv0UYLqid6LoaBh3WBzMXjF+PfFQDylvskY7U693VBTQA==}
+
   '@fontsource/fira-code@5.3.1':
     resolution: {integrity: sha512-8wNl/W7XnXCLCK7NP53+Va3MMfiyrynTX9Zqx08U3GRYmVpZgXM5lCFdFM/9cfsHJ/b8tIpSVzKnch502O7cBQ==}
 
@@ -805,9 +808,6 @@ packages:
 
   '@fontsource/noto-serif-georgian@5.3.2':
     resolution: {integrity: sha512-QbqYT57Qpocf5/tmwCuwdF4Ft329dOKi2I3mqlLH34/Zh6ELkxqC9m1AMUBmQ+X7cAdGy46Rc+RjBtLtEJA14g==}
-
-  '@fontsource/schoolbell@5.3.1':
-    resolution: {integrity: sha512-zRkQmsNUM+Zm4bCLCc2HGMLdXp2u6C6QP6VR/QwGA9fsA2nMhOklKqALf5AjZot3jiEiVwMZwYi84i4+NkZhgA==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -7905,13 +7905,13 @@ snapshots:
       fastq: 1.20.4
       glob: 14.0.9
 
+  '@fontsource/architects-daughter@5.3.1': {}
+
   '@fontsource/fira-code@5.3.1': {}
 
   '@fontsource/noto-sans-georgian@5.3.2': {}
 
   '@fontsource/noto-serif-georgian@5.3.2': {}
-
-  '@fontsource/schoolbell@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 
