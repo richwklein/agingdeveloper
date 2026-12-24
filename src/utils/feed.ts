@@ -25,7 +25,7 @@ const enclosureType = 'image/jpeg'
 export const feedInfo = [
   { id: 'rss', type: 'application/xml', path: '/rss.xml' },
   { id: 'atom', type: 'application/atom+xml', path: '/atom.xml' },
-  { id: 'feed', type: 'application/json', path: '/feed.json' },
+  { id: 'json', type: 'application/json', path: '/feed.json' },
 ]
 
 /**
@@ -112,10 +112,10 @@ export const getFeed = async (): Promise<Feed> => {
         url: enclosureUrl,
         type: enclosureType,
       },
-      content:
-        descriptionHtml +
-        featuredImageHtml +
-        absolutizeContent(disclaimerHtml + bodyHtml, articleUrl),
+      content: absolutizeContent(
+        descriptionHtml + featuredImageHtml + disclaimerHtml + bodyHtml,
+        articleUrl
+      ),
     })
   }
 
@@ -173,10 +173,10 @@ const absolutizeContent = (html: string, baseUrl: string): string => {
     allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
+      a: ['href', 'name'],
       pre: ['style'],
       code: ['style'],
       span: ['style'],
-      div: ['role'],
     },
     allowedStyles: {
       '*': {

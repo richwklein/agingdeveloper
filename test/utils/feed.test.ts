@@ -106,20 +106,26 @@ describe('getFeed', () => {
 
   test('renders mdx components, highlighted code, and absolute anchors without page-only markup', async () => {
     const feed = await getFeed()
-    const html: string = JSON.parse(feed.json1()).items[0].content_html
-    const content = html.slice(html.indexOf('<p>Intro paragraph.</p>'))
+    const content: string = JSON.parse(feed.json1()).items[0].content_html
 
     expect(render).toHaveBeenCalledWith(expect.objectContaining({ id: 'mock-feed-article' }))
-    expect(content).toContain('role="alert"')
-    expect(content).toContain('Heads up')
+    expect(content).toContain('<div><p>Heads up</p></div>')
     expect(content).not.toContain('<Alert')
     expect(content).toMatch(/<pre style="[^"]*background-color:/)
     expect(content).toMatch(/<span style="color:/)
     expect(content).toContain('href="https://feed.example.com/article/mock-feed-article#section"')
     expect(content).not.toContain('class=')
     expect(content).not.toContain('data-')
+    expect(content).not.toContain('role=')
+    expect(content).not.toContain('target=')
     expect(content).not.toContain('<svg')
     expect(content).not.toContain('srcset')
+  })
+
+  test('sets the JSON feed_url from the feed links', async () => {
+    const feed = await getFeed()
+
+    expect(JSON.parse(feed.json1()).feed_url).toBe('https://feed.example.com/feed.json')
   })
 
   test('replaces iframe embeds with links to the video', async () => {
@@ -236,6 +242,6 @@ describe('feedInfo', () => {
     const ids = feedInfo.map((f) => f.id)
     expect(ids).toContain('rss')
     expect(ids).toContain('atom')
-    expect(ids).toContain('feed')
+    expect(ids).toContain('json')
   })
 })
