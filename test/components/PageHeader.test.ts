@@ -36,7 +36,7 @@ describe('pageHeader', () => {
     expect(html).toContain('flex items-center')
     expect(html).toContain('flex min-w-0 flex-1 items-center')
     expect(html).toContain('relative ml-auto lg:hidden')
-    expect(html).toContain('ml-auto hidden self-center lg:block lg:w-80 lg:shrink-0 xl:w-[28rem]')
+    expect(html).toContain('ml-auto hidden self-center lg:block lg:w-80 lg:shrink-0 xl:w-md')
     expect(html).toContain('w-[min(20rem,calc(100vw-2rem))]')
     expect(html).toContain('bg-white/10')
     expect(html).toContain('text-primary-contrast')
