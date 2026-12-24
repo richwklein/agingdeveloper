@@ -13,10 +13,9 @@ import { DEPLOY_CONTEXT } from 'astro:env/server'
 
 interface Props {
   site: CollectionEntry<'site'>
-  preloadChalkboardFont?: boolean
   children: any
 }
-const { site, preloadChalkboardFont = false } = Astro.props
+const { site } = Astro.props
 const data = site.data
 const analyticsId = DEPLOY_CONTEXT === 'production' ? ANALYTICS_TRACKING_ID : ''
 ---
@@ -29,7 +28,6 @@ const analyticsId = DEPLOY_CONTEXT === 'production' ? ANALYTICS_TRACKING_ID : ''
     <Font cssVariable="--font-noto-sans-georgian" preload />
     <Font cssVariable="--font-noto-serif-georgian" />
     <Font cssVariable="--font-fira-code" />
-    <Font cssVariable="--font-walter-turncoat" preload={preloadChalkboardFont} />
     <meta name="theme-color" content={data.theme} />
     <link rel="icon" type="image/x-icon" href="/icons/favicon.ico" />
     <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />

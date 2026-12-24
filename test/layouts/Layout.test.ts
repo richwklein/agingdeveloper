@@ -8,7 +8,6 @@ describe('layout', () => {
     deployContext?: string
     analyticsTrackingId?: string
     preloadSlot?: string
-    preloadChalkboardFont?: boolean
     seoSlot?: string
     defaultSlot?: string
   }
@@ -29,7 +28,6 @@ describe('layout', () => {
     deployContext = 'dev',
     analyticsTrackingId = '',
     preloadSlot,
-    preloadChalkboardFont,
     seoSlot = '<meta name="description" content="SEO slot description" />',
     defaultSlot = '<p>Layout body content</p>',
   }: RenderOptions = {}) => {
@@ -45,7 +43,7 @@ describe('layout', () => {
     const container = await AstroContainer.create()
 
     return await container.renderToString(Layout, {
-      props: { site, preloadChalkboardFont },
+      props: { site },
       slots: {
         ...(preloadSlot ? { preload: preloadSlot } : {}),
         seo: seoSlot,
@@ -112,18 +110,15 @@ describe('layout', () => {
     expect(html).not.toContain('window.dataLayer = window.dataLayer || [];')
   })
 
-  const fontPreloads = (html: string) =>
-    html.match(/<link rel="preload"[^>]*as="font"[^>]*>/g) ?? []
-
-  test('preloads only the body font by default', async () => {
+  test('preloads only the body font', async () => {
     const html = await render()
 
-    expect(fontPreloads(html)).toHaveLength(1)
+    expect(html.match(/<link rel="preload"[^>]*as="font"[^>]*>/g) ?? []).toHaveLength(1)
   })
 
-  test('also preloads the chalkboard font when requested', async () => {
-    const preloads = fontPreloads(await render({ preloadChalkboardFont: true }))
+  test('leaves the chalkboard font to the pages that use it', async () => {
+    const html = await render()
 
-    expect(preloads).toHaveLength(2)
+    expect(html).not.toContain('Walter Turncoat')
   })
 })
