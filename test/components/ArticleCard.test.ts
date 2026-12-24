@@ -21,15 +21,15 @@ describe('articleCard', () => {
     },
   } as CollectionEntry<'article'>
 
-  type RenderOptions = { className?: string; lazy?: boolean }
+  type RenderOptions = { className?: string; priority?: boolean }
 
-  const renderCard = async ({ className, lazy }: RenderOptions = {}) => {
+  const renderCard = async ({ className, priority }: RenderOptions = {}) => {
     const container = await AstroContainer.create()
     return await container.renderToString(ArticleCard, {
       props: {
         article,
         class: className,
-        lazy,
+        priority,
       },
     })
   }
@@ -84,16 +84,31 @@ describe('articleCard', () => {
     expect(html).toMatch(/<div class="flex-1 px-4 pt-3 pb-2"/)
   })
 
-  test('eagerly loads the image by default', async () => {
+  test('lazy loads the image at low priority by default', async () => {
     const html = await renderCard()
 
-    expect(html).toContain('loading="eager"')
+    expect(html).toContain('loading="lazy"')
+    expect(html).toContain('fetchpriority="low"')
   })
 
-  test('lazy loads the image when lazy is true', async () => {
-    const html = await renderCard({ lazy: true })
+  test('keeps the hand-written sizes and emits a srcset', async () => {
+    const html = await renderCard()
 
-    expect(html).toContain('loading="lazy"')
+    expect(html).toContain('(min-width: 1280px) 180px')
+    expect(html).toContain('srcset=')
+  })
+
+  test('offers candidates matching the 1x card widths at lg and xl', async () => {
+    const html = await renderCard()
+
+    expect(html).toMatch(/\b180w\b/)
+    expect(html).toMatch(/\b500w\b/)
+  })
+
+  test('marks the image high priority when priority is true', async () => {
+    const html = await renderCard({ priority: true })
+
+    expect(html).toContain('fetchpriority="high"')
   })
 
   test('adds custom classes when provided', async () => {

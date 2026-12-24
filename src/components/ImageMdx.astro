@@ -1,0 +1,35 @@
+---
+/**
+ * Component used by the {@link Content} when rendering an image in mdx.
+ *
+ * @param props - The image props passed by the mdx renderer.
+ * @return {Function} an Astro component factory function.
+ */
+import ImageResponsive from '@components/ImageResponsive.astro'
+import type { ImageMetadata } from 'astro'
+
+interface Props {
+  src: ImageMetadata | string
+  alt?: string
+  title?: string
+}
+
+// Rendered widths of the article body column (lg:col-span-4 of 6) in the xl and lg containers.
+const XL_COLUMN_WIDTH = 828
+const LG_COLUMN_WIDTH = 656
+
+const { src, alt = '', title } = Astro.props
+
+const width = typeof src === 'string' ? 0 : Math.min(src.width, XL_COLUMN_WIDTH)
+const sizes = `
+  (min-width: 1280px) ${width}px,
+  (min-width: 1024px) ${Math.min(width, LG_COLUMN_WIDTH)}px,
+  min(${width}px, 100vw)
+`
+---
+
+{typeof src === 'string' ? (
+  <img src={src} alt={alt} title={title} loading="lazy" decoding="async" />
+) : (
+  <ImageResponsive image={src} alt={alt} title={title} width={width} sizes={sizes} />
+)}

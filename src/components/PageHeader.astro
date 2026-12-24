@@ -12,7 +12,7 @@
 import type { CollectionEntry } from 'astro:content'
 import { Icon } from 'astro-icon/components'
 
-import ResponsiveImage from './ResponsiveImage.astro'
+import ImageResponsive from './ImageResponsive.astro'
 import TypeaheadSearch from './TypeaheadSearch.astro'
 
 interface Props {
@@ -41,14 +41,12 @@ const { site, class: className } = Astro.props
                 'ring-secondary-light overflow-hidden rounded-lg ring-2',
               ]}
             >
-              <ResponsiveImage
+              <ImageResponsive
                 image={site.data.avatar}
                 alt={site.data.title}
                 loading={'eager'}
-                fetchpriority={'high'}
+                layout="fixed"
                 width={80}
-                widths={[48, 80]}
-                sizes={`(min-width: 768px) 80px, 48px`}
                 class:list={['h-full w-full object-cover object-center']}
               />
             </div>

@@ -32,15 +32,15 @@ importers:
       '@fontsource/fira-code':
         specifier: ^5.3.0
         version: 5.3.1
+      '@fontsource/gaegu':
+        specifier: ^5.3.1
+        version: 5.3.1
       '@fontsource/noto-sans-georgian':
         specifier: ^5.3.0
         version: 5.3.2
       '@fontsource/noto-serif-georgian':
         specifier: ^5.3.0
         version: 5.3.2
-      '@fontsource/walter-turncoat':
-        specifier: ^5.3.0
-        version: 5.3.1
       '@iconify-json/bi':
         specifier: ^1.2.7
         version: 1.2.7
@@ -800,14 +800,14 @@ packages:
   '@fontsource/fira-code@5.3.1':
     resolution: {integrity: sha512-8wNl/W7XnXCLCK7NP53+Va3MMfiyrynTX9Zqx08U3GRYmVpZgXM5lCFdFM/9cfsHJ/b8tIpSVzKnch502O7cBQ==}
 
+  '@fontsource/gaegu@5.3.1':
+    resolution: {integrity: sha512-oPWH6D6t2kZ4P/TqpmiPpgA12Kxk4CBQa4R/meF5bc4tcBS4RSdmHwR/1FGb66KOwyjxvvwJTH+Darlx8sBhlg==}
+
   '@fontsource/noto-sans-georgian@5.3.2':
     resolution: {integrity: sha512-Y0xmQ/hGdmJbX3/f0/9AGDB+zAz6fOtV+covH0BYFWIK+fBELyvKsyqpAM/CdLKKxz386uWhIQmTTomEmtey+w==}
 
   '@fontsource/noto-serif-georgian@5.3.2':
     resolution: {integrity: sha512-QbqYT57Qpocf5/tmwCuwdF4Ft329dOKi2I3mqlLH34/Zh6ELkxqC9m1AMUBmQ+X7cAdGy46Rc+RjBtLtEJA14g==}
-
-  '@fontsource/walter-turncoat@5.3.1':
-    resolution: {integrity: sha512-cB+UkiHIVDL01+V+XIfi0sdFYFrU66jhOZbvPzOQzQtLG7XHLEkEKmDDRac1ahTjPfBeHTyIYlFYvZ/LPhhYFA==}
 
   '@formatjs/fast-memoize@3.1.8':
     resolution: {integrity: sha512-Y9YFFfeBDkAWmLWD3LVNHbHlyELsP2lYRNoY6+QhtPh1/ujCiX5QYBzAqe0cWdkCxKVezHLt0qjWz1veEUV7UA==}
@@ -7907,11 +7907,11 @@ snapshots:
 
   '@fontsource/fira-code@5.3.1': {}
 
+  '@fontsource/gaegu@5.3.1': {}
+
   '@fontsource/noto-sans-georgian@5.3.2': {}
 
   '@fontsource/noto-serif-georgian@5.3.2': {}
-
-  '@fontsource/walter-turncoat@5.3.1': {}
 
   '@formatjs/fast-memoize@3.1.8': {}
 

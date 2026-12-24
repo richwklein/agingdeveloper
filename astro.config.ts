@@ -41,9 +41,9 @@ export default defineConfig({
     },
     {
       provider: localNpmFontProvider(),
-      name: 'Walter Turncoat',
-      cssVariable: '--font-walter-turncoat',
-      options: { package: '@fontsource/walter-turncoat' },
+      name: 'Gaegu',
+      cssVariable: '--font-gaegu',
+      options: { package: '@fontsource/gaegu' },
     },
   ],
   env: {
@@ -69,7 +69,11 @@ export default defineConfig({
   markdown: { processor: unified({ remarkPlugins: [remarkReadTime, remarkExcerpt] }) },
   output: 'static',
   prefetch: true,
-  image: {},
+  image: {
+    layout: 'constrained',
+    responsiveStyles: false,
+    breakpoints: [180, 360, 500, 640, 768, 1024, 1280, 1536, 1920],
+  },
   integrations: [icon(), mdx(), sitemap()],
   redirects: {
     '/article': { destination: '/article/archive-1', status: 308 },

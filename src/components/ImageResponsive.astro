@@ -1,6 +1,7 @@
 ---
 import { createBlurDataUrl } from '@utils/image'
-import type { ImageMetadata } from 'astro'
+import { PLACEHOLDER_ATTRIBUTE } from '@utils/placeholder'
+import type { ImageMetadata, ImageTransform } from 'astro'
 import { Image } from 'astro:assets'
 
 interface Props {
@@ -12,8 +13,9 @@ interface Props {
   widths?: number[]
   sizes?: string
   loading?: 'eager' | 'lazy'
-  fetchpriority?: 'auto' | 'high' | 'low'
-  decoding?: 'async' | 'auto' | 'sync'
+  priority?: boolean
+  layout?: ImageTransform['layout']
+  quality?: ImageTransform['quality']
   class?: string
 }
 
@@ -25,16 +27,16 @@ const {
   height,
   widths,
   sizes,
-  loading = 'lazy',
-  fetchpriority = 'low',
-  decoding = 'async',
+  loading,
+  priority,
+  layout,
+  quality = 60,
   class: className,
 } = Astro.props
 
 const placeholder = await createBlurDataUrl(image)
 const style = placeholder ? { backgroundImage: `url("${placeholder}")`, color: 'transparent' } : {}
-const clearPlaceholderStyles =
-  "this.style.removeProperty('background-image');this.style.removeProperty('color');"
+const placeholderAttributes = placeholder ? { [PLACEHOLDER_ATTRIBUTE]: '' } : {}
 ---
 
 <Image
@@ -46,10 +48,11 @@ const clearPlaceholderStyles =
   widths={widths}
   sizes={sizes}
   loading={loading}
-  fetchpriority={fetchpriority}
-  decoding={decoding}
+  priority={priority}
+  layout={layout}
+  quality={quality}
+  fetchpriority={priority ? undefined : 'low'}
   class:list={['bg-cover bg-center bg-no-repeat', className]}
   style={style}
-  onload={placeholder ? clearPlaceholderStyles : undefined}
-  onerror={placeholder ? clearPlaceholderStyles : undefined}
+  {...placeholderAttributes}
 />

@@ -109,4 +109,16 @@ describe('layout', () => {
     expect(html).not.toContain('https://www.googletagmanager.com/gtag/js')
     expect(html).not.toContain('window.dataLayer = window.dataLayer || [];')
   })
+
+  test('preloads only the body font', async () => {
+    const html = await render()
+
+    expect(html.match(/<link rel="preload"[^>]*as="font"[^>]*>/g) ?? []).toHaveLength(1)
+  })
+
+  test('leaves the chalkboard font to the pages that use it', async () => {
+    const html = await render()
+
+    expect(html).not.toContain('Gaegu')
+  })
 })

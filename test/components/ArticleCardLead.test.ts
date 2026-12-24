@@ -44,6 +44,7 @@ describe('articleCardLead', () => {
     const html = await renderCard()
 
     expect(html).toContain('fetchpriority="high"')
+    expect(html).toContain('loading="eager"')
     expect(html).toContain('bg-card-light w-full')
     expect(html).toContain('text-fg-light')
     expect(html).toContain('text-fg-main')
