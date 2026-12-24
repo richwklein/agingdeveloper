@@ -77,7 +77,7 @@ export default defineConfig({
   image: {
     layout: 'constrained',
     responsiveStyles: false,
-    breakpoints: [360, 640, 768, 1024, 1280, 1536, 1920],
+    breakpoints: [180, 360, 500, 640, 768, 1024, 1280, 1536, 1920],
   },
   integrations: [icon(), mdx(), sitemap()],
   redirects: {

@@ -77,6 +77,22 @@ describe('imageResponsive', () => {
     expect(html).not.toContain('data-placeholder')
   })
 
+  test('requests a quality of 60 by default', async () => {
+    mockCreateBlurDataUrl.mockResolvedValue(null)
+
+    const html = await render()
+
+    expect(html).toMatch(/src="[^"]*[?&](amp;)?q=60\b/)
+  })
+
+  test('requests the given quality when one is set', async () => {
+    mockCreateBlurDataUrl.mockResolvedValue(null)
+
+    const html = await render({ quality: 80 })
+
+    expect(html).toMatch(/src="[^"]*[?&](amp;)?q=80\b/)
+  })
+
   test('renders an eager, high priority image when priority is set', async () => {
     mockCreateBlurDataUrl.mockResolvedValue(null)
 

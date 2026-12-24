@@ -15,6 +15,7 @@ interface Props {
   loading?: 'eager' | 'lazy'
   priority?: boolean
   layout?: ImageTransform['layout']
+  quality?: ImageTransform['quality']
   class?: string
 }
 
@@ -29,6 +30,7 @@ const {
   loading,
   priority,
   layout,
+  quality = 60,
   class: className,
 } = Astro.props
 
@@ -48,6 +50,7 @@ const placeholderAttributes = placeholder ? { [PLACEHOLDER_ATTRIBUTE]: '' } : {}
   loading={loading}
   priority={priority}
   layout={layout}
+  quality={quality}
   fetchpriority={priority ? undefined : 'low'}
   class:list={['bg-cover bg-center bg-no-repeat', className]}
   style={style}

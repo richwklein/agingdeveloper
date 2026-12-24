@@ -98,6 +98,13 @@ describe('articleCard', () => {
     expect(html).toContain('srcset=')
   })
 
+  test('offers candidates matching the 1x card widths at lg and xl', async () => {
+    const html = await renderCard()
+
+    expect(html).toMatch(/\b180w\b/)
+    expect(html).toMatch(/\b500w\b/)
+  })
+
   test('marks the image high priority when priority is true', async () => {
     const html = await renderCard({ priority: true })
 
