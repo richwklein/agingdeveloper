@@ -9,18 +9,16 @@
  * @example
  * <AuthorCard autor={entry} />
  */
+import ImageResponsive from '@components/ImageResponsive.astro'
 import LinkInternal from '@components/LinkInternal.astro'
-import ResponsiveImage from '@components/ResponsiveImage.astro'
 import type { CollectionEntry } from 'astro:content'
 
 interface Props {
   author: CollectionEntry<'author'>
-  lazy?: boolean
   class?: string
 }
 
-const { author, lazy, class: className } = Astro.props
-const loading = lazy ? 'lazy' : 'eager'
+const { author, class: className } = Astro.props
 ---
 
 <LinkInternal to={`/author/${author.id}`}>
@@ -33,11 +31,11 @@ const loading = lazy ? 'lazy' : 'eager'
       className,
     ]}
   >
-    <ResponsiveImage
+    <ImageResponsive
       image={author.data.avatar}
       alt={author.data.name}
       width={90}
-      loading={loading}
+      layout="fixed"
       class:list={['object-cover object-center', 'aspect-3/4 w-[90px] xl:min-w-[90px]']}
     />
     <div class:list={['px-4 pt-3 pb-2']}>

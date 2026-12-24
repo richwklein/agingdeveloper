@@ -9,8 +9,8 @@
  * @example
  * <ArticleCardLead article={entry} />
  */
+import ImageResponsive from '@components/ImageResponsive.astro'
 import LinkInternal from '@components/LinkInternal.astro'
-import ResponsiveImage from '@components/ResponsiveImage.astro'
 import { formatDate } from '@utils/misc'
 import type { CollectionEntry } from 'astro:content'
 import { render } from 'astro:content'
@@ -35,21 +35,12 @@ const { remarkPluginFrontmatter: frontmatter } = await render(article)
       className,
     ]}
   >
-    <ResponsiveImage
+    <ImageResponsive
       image={article.data.featured.image}
       alt={article.data.title}
       class:list={['aspect-ultrawide w-full object-cover object-center']}
       width={1280}
-      widths={[420, 640, 768, 1024, 1280]}
-      sizes={`
-        (min-width: 1280px) 1280px,
-        (min-width: 1024px) 1024px,
-        (min-width: 768px) 768px,
-        (min-width: 640px) 640px,
-        420px
-      `}
-      loading={'eager'}
-      fetchpriority={'high'}
+      priority
     />
     <div
       class:list={[

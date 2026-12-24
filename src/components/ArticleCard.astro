@@ -9,21 +9,20 @@
  * @example
  * <ArticleCard article={entry} />
  */
+import ImageResponsive from '@components/ImageResponsive.astro'
 import LinkInternal from '@components/LinkInternal.astro'
-import ResponsiveImage from '@components/ResponsiveImage.astro'
 import { formatDate } from '@utils/misc'
 import type { CollectionEntry } from 'astro:content'
 import { render } from 'astro:content'
 
 interface Props {
   article: CollectionEntry<'article'>
-  lazy?: boolean
+  priority?: boolean
   class?: string
 }
 
-const { article, lazy, class: className } = Astro.props
+const { article, priority, class: className } = Astro.props
 const { remarkPluginFrontmatter: frontmatter } = await render(article)
-const loading = lazy ? 'lazy' : 'eager'
 ---
 
 <LinkInternal to={`/article/${article.id}`} class="block h-full">
@@ -36,11 +35,10 @@ const loading = lazy ? 'lazy' : 'eager'
       className,
     ]}
   >
-    <ResponsiveImage
+    <ImageResponsive
       image={article.data.featured.image}
       alt={article.data.title}
       width={768}
-      widths={[180, 420, 500, 640, 768]}
       sizes={`
         (min-width: 1280px) 180px,
         (min-width: 1024px) 500px,
@@ -48,7 +46,7 @@ const loading = lazy ? 'lazy' : 'eager'
         (min-width: 640px) 640px,
         420px
       `}
-      loading={loading}
+      priority={priority}
       class:list={[
         'aspect-ultrawide w-full object-cover object-center',
         'xs:w-[420px]',

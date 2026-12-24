@@ -14,17 +14,16 @@ import type { CollectionEntry } from 'astro:content'
 
 interface Props {
   authors: CollectionEntry<'author'>[]
-  foldCount?: number
   class?: string
 }
 
-const { authors, foldCount = 10, class: className } = Astro.props
+const { authors, class: className } = Astro.props
 ---
 
 <ol class:list={['grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3', className]}>
-  {authors.map((author, index) => (
+  {authors.map((author) => (
     <li>
-      <AuthorCard author={author} lazy={index >= foldCount} />
+      <AuthorCard author={author} />
     </li>
   ))}
 </ol>

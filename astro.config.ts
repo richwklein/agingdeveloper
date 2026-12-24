@@ -74,7 +74,11 @@ export default defineConfig({
   markdown: { processor: unified({ remarkPlugins: [remarkReadTime, remarkExcerpt] }) },
   output: 'static',
   prefetch: true,
-  image: {},
+  image: {
+    layout: 'constrained',
+    responsiveStyles: false,
+    breakpoints: [360, 640, 768, 1024, 1280, 1536, 1920],
+  },
   integrations: [icon(), mdx(), sitemap()],
   redirects: {
     '/article': { destination: '/article/archive-1', status: 308 },

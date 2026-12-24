@@ -198,17 +198,17 @@ class FeedImageCollection {
     // first load the images from the site entry
     this.images.set(
       this.normalizeKey(this.site.data.avatar.src),
-      await getImage({ src: this.site.data.avatar })
+      await getImage({ src: this.site.data.avatar, layout: 'none' })
     )
     this.images.set(
       this.normalizeKey(this.site.data.icon.src),
-      await getImage({ src: this.site.data.icon })
+      await getImage({ src: this.site.data.icon, layout: 'none' })
     )
 
     // load all the images that are in the article directory
     for (const key of Object.keys(imageGlobs)) {
       const metadata = await imageGlobs[key]().then((result) => result.default)
-      this.images.set(this.normalizeKey(key), await getImage({ src: metadata }))
+      this.images.set(this.normalizeKey(key), await getImage({ src: metadata, layout: 'none' }))
     }
   }
 
@@ -264,7 +264,7 @@ class FeedImageCollection {
    * @returns The absolute url of the image service's copy.
    */
   async getOptimizedImageSrc(image: ImageMetadata, format?: ImageOutputFormat): Promise<string> {
-    const result = await getImage({ src: image, format })
+    const result = await getImage({ src: image, format, layout: 'none' })
     return buildUrl(result.src, this.site.data.origin).href
   }
 

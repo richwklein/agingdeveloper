@@ -28,6 +28,13 @@ describe('pageHeader', () => {
     expect(html).toContain('<typeahead-search')
   })
 
+  test('loads the avatar eagerly at low fetch priority', async () => {
+    const html = await render()
+
+    expect(html).toContain('loading="eager"')
+    expect(html).toContain('fetchpriority="low"')
+  })
+
   test('uses a hamburger below lg and keeps the inline search from lg up', async () => {
     const html = await render()
 

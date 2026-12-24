@@ -12,6 +12,7 @@ import ArticleRelated from '@components/ArticleRelated.astro'
 import ArticleTagGrid from '@components/ArticleTagGrid.astro'
 import ArticleTimeToRead from '@components/ArticleTimeToRead.astro'
 import ArticleTitle from '@components/ArticleTitle.astro'
+import ImageMdx from '@components/ImageMdx.astro'
 import LinkMDX from '@components/LinkMDX.astro'
 import LLMDisclaimer from '@components/LLMDisclaimer.astro'
 import ArticleJson from '@components/seo/ArticleJson.astro'
@@ -93,7 +94,7 @@ const { Content, remarkPluginFrontmatter: frontmatter } = await render(article)
           'md:prose-lg lg:prose-xl lg:col-span-4',
         ]}
       >
-        <Content components={{ a: LinkMDX, Alert: Alert }} />
+        <Content components={{ a: LinkMDX, img: ImageMdx, Alert: Alert }} />
       </div>
       <div class:list={['hidden lg:col-span-2 lg:block']}>
         <ArticleTimeToRead

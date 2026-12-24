@@ -9,8 +9,8 @@
  * @example
  * <ArticleImage featured={featured} />
  */
+import ImageResponsive from '@components/ImageResponsive.astro'
 import LinkExternal from '@components/LinkExternal.astro'
-import ResponsiveImage from '@components/ResponsiveImage.astro'
 import type { ImageMetadata } from 'astro'
 
 interface Props {
@@ -37,21 +37,12 @@ const alt = author ? author.name : 'unknown'
 <div id="article-featured" class:list={[className]}>
   <figure>
     <div class:list={['overflow-hidden rounded-md']}>
-      <ResponsiveImage
+      <ImageResponsive
         class:list={['aspect-ultrawide object-cover object-center']}
         image={image}
         alt={alt}
-        loading={'eager'}
-        fetchpriority={'high'}
-        sizes={`
-          (min-width: 1280px) 1280px,
-          (min-width: 1024px) 1024px,
-          (min-width: 768px) 768px,
-          (min-width: 640px) 640px,
-          420px
-        `}
         width={1280}
-        widths={[420, 640, 768, 1024, 1280]}
+        priority
       />
     </div>
     {author || site ? (

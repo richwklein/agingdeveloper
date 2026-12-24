@@ -1,0 +1,9 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`imageMdx > renders a local image 1`] = `
+"<img src="/.netlify/images?url=_astro%2Fnarrow-diagram.jpg&amp;w=828&amp;h=524&amp;fit=cover" srcset="/.netlify/images?url=_astro%2Fnarrow-diagram.jpg&amp;w=360&amp;h=228&amp;fit=cover 360w, /.netlify/images?url=_astro%2Fnarrow-diagram.jpg&amp;w=640&amp;h=405&amp;fit=cover 640w, /.netlify/images?url=_astro%2Fnarrow-diagram.jpg&amp;w=768&amp;h=486&amp;fit=cover 768w, /.netlify/images?url=_astro%2Fnarrow-diagram.jpg&amp;w=828&amp;h=524&amp;fit=cover 828w" data-image-component="true" alt="Diagram" title="A diagram" sizes="
+  (min-width: 1280px) 828px,
+  (min-width: 1024px) 656px,
+  min(828px, 100vw)
+" loading="lazy" fetchpriority="low" style="" decoding="async" data-astro-image="constrained" data-astro-image-fit="cover" data-astro-image-pos="center" width="828" height="524" class="bg-cover bg-center bg-no-repeat">"
+`;

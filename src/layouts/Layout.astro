@@ -82,5 +82,12 @@ gtag('config', ${JSON.stringify(analyticsId)});`}
     </main>
     <PageFooter site={site} class:list={['mb-4', 'mt-8']} />
     <ScrollTop />
+    <script>
+      import { PLACEHOLDER_ATTRIBUTE, watchPlaceholders } from '@utils/placeholder'
+
+      watchPlaceholders(
+        document.querySelectorAll<HTMLImageElement>(`img[${PLACEHOLDER_ATTRIBUTE}]`)
+      )
+    </script>
   </body>
 </html>

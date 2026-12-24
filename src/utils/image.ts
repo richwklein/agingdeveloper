@@ -30,7 +30,7 @@ export const normalizeImageKey = (source: string): string => {
 }
 
 const sourceImageModules = import.meta.glob<ImageMetadata>(
-  '/src/**/*.{avif,gif,jpeg,jpg,png,webp}',
+  '/content/**/*.{avif,gif,jpeg,jpg,png,webp}',
   {
     eager: true,
     import: 'default',

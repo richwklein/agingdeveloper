@@ -14,17 +14,17 @@ import type { CollectionEntry } from 'astro:content'
 
 interface Props {
   articles: CollectionEntry<'article'>[]
-  foldCount?: number
+  priority?: boolean
   class?: string
 }
 
-const { articles, foldCount = 10, class: className } = Astro.props
+const { articles, priority = true, class: className } = Astro.props
 ---
 
 <ol class:list={['grid grid-cols-1 gap-6', 'lg:grid-cols-2', className]}>
   {articles.map((article, index) => (
     <li>
-      <ArticleCard article={article} lazy={index >= foldCount} />
+      <ArticleCard article={article} priority={priority && index === 0} />
     </li>
   ))}
 </ol>
