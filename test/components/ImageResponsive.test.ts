@@ -77,6 +77,41 @@ describe('imageResponsive', () => {
     expect(html).not.toContain('data-placeholder')
   })
 
+  test('adds the view transition name and class when a transition is set', async () => {
+    mockCreateBlurDataUrl.mockResolvedValue(null)
+
+    const html = await render({ transition: { name: 'article-x', class: 'article-image' } })
+
+    expect(html).toContain('view-transition-name:article-x')
+    expect(html).toContain('view-transition-class:article-image')
+  })
+
+  test('adds only the view transition name when no class is given', async () => {
+    mockCreateBlurDataUrl.mockResolvedValue(null)
+
+    const html = await render({ transition: { name: 'article-x' } })
+
+    expect(html).toContain('view-transition-name:article-x')
+    expect(html).not.toContain('view-transition-class')
+  })
+
+  test('keeps the placeholder styles alongside the transition', async () => {
+    mockCreateBlurDataUrl.mockResolvedValue('data:image/jpeg;base64,abc123')
+
+    const html = await render({ transition: { name: 'article-x' } })
+
+    expect(html).toContain('color:transparent')
+    expect(html).toContain('view-transition-name:article-x')
+  })
+
+  test('omits view transition styles without a transition', async () => {
+    mockCreateBlurDataUrl.mockResolvedValue(null)
+
+    const html = await render()
+
+    expect(html).not.toContain('view-transition')
+  })
+
   test('requests a quality of 60 by default', async () => {
     mockCreateBlurDataUrl.mockResolvedValue(null)
 

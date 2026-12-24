@@ -19,7 +19,12 @@ import OpenGraphArticle from '@components/seo/OpenGraphArticle.astro'
 import SeoBasic from '@components/seo/SeoBasic.astro'
 import TwitterCard from '@components/seo/TwitterCard.astro'
 import Layout from '@layouts/Layout.astro'
-import { getArticles, getPopularArticles, getRelatedArticles } from '@utils/article'
+import {
+  articleTransition,
+  getArticles,
+  getPopularArticles,
+  getRelatedArticles,
+} from '@utils/article'
 import { getDefaultSite } from '@utils/site'
 import type { CollectionEntry } from 'astro:content'
 import { getEntry } from 'astro:content'
@@ -86,7 +91,11 @@ const recent = await getArticles(5, article.id)
   <article>
     <ArticleByLine author={author} published={data.published} />
     <ArticleTitle title={data.title} description={data.description} class:list={['mt-4']} />
-    <ArticleImage featured={data.featured} class:list={['mt-4']} />
+    <ArticleImage
+      featured={data.featured}
+      transition={articleTransition(article.id)}
+      class:list={['mt-4']}
+    />
     {data.enhanced && <LLMDisclaimer class:list={['mt-4']} />}
     <div class:list={['mt-4 grid grid-cols-6 gap-x-4']}>
       <div

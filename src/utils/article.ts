@@ -18,6 +18,19 @@ export type ArticlesWithCountResponse = Promise<{
 }>
 
 /**
+ * @name articleTransition
+ *
+ * Get the view transition name and class shared by an article's card and featured images.
+ *
+ * @param id - The id of the article
+ * @returns The view transition name and class
+ */
+export const articleTransition = (id: string) => ({
+  name: `article-${id}`,
+  class: 'article-image',
+})
+
+/**
  * @name getArticles
  *
  * Get a list of article collection entries sorted in descending published order.

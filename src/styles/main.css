@@ -133,3 +133,24 @@ main {
   opacity: 0;
   transition: opacity 0.75s;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+body > header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(*.article-image) {
+  overflow: clip;
+  border-radius: var(--radius-md);
+}
+
+::view-transition-old(*.article-image),
+::view-transition-new(*.article-image) {
+  height: 100%;
+  object-fit: cover;
+}

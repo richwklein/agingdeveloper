@@ -11,6 +11,7 @@
  */
 import ImageResponsive from '@components/ImageResponsive.astro'
 import LinkInternal from '@components/LinkInternal.astro'
+import { articleTransition } from '@utils/article'
 import { formatDate } from '@utils/misc'
 import type { CollectionEntry } from 'astro:content'
 import { render } from 'astro:content'
@@ -40,6 +41,7 @@ const { remarkPluginFrontmatter: frontmatter } = await render(article)
       alt={article.data.title}
       class:list={['aspect-ultrawide w-full object-cover object-center']}
       width={1280}
+      transition={articleTransition(article.id)}
       priority
     />
     <div

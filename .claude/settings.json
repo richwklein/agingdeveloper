@@ -1,5 +1,9 @@
 {
   "permissions": {
-    "allow": ["WebSearch", "Bash(node .agents/skills/weekly-quote/scripts/gen-uuid.js)"]
+    "allow": [
+      "Bash(node .agents/skills/weekly-quote/scripts/gen-uuid.js)",
+      "Bash(pnpm vitest *)",
+      "WebSearch"
+    ]
   }
 }
