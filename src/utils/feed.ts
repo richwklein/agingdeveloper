@@ -45,13 +45,11 @@ export const getFeed = async (): Promise<Feed> => {
   const feed: Feed = new Feed({
     title: site.data.title,
     description: site.data.tagline,
-    id: buildUrl('', site.data.origin).href,
-    link: buildUrl('', site.data.origin).href,
-    image: await getAbsoluteImageSrc(site.data.avatar, site.data.origin),
-    favicon: await getAbsoluteImageSrc(site.data.icon, site.data.origin),
-    feedLinks: Object.fromEntries(
-      feedInfo.map(({ id, path }) => [id, buildUrl(path, site.data.origin).href])
-    ),
+    id: buildUrl('').href,
+    link: buildUrl('').href,
+    image: await getAbsoluteImageSrc(site.data.avatar),
+    favicon: await getAbsoluteImageSrc(site.data.icon),
+    feedLinks: Object.fromEntries(feedInfo.map(({ id, path }) => [id, buildUrl(path).href])),
     copyright: new Date().toISOString(),
   })
 
@@ -62,7 +60,7 @@ export const getFeed = async (): Promise<Feed> => {
     return feed.addContributor({
       name: name,
       email: email,
-      link: buildUrl(`/author/${id}`, site.data.origin).href,
+      link: buildUrl(`/author/${id}`).href,
     })
   })
 
@@ -72,17 +70,13 @@ export const getFeed = async (): Promise<Feed> => {
       (author: CollectionEntry<'author'>) => author.id == article.data.author.id
     )[0]
 
-    const articleUrl = buildUrl(`/article/${article.id}`, site.data.origin).href
+    const articleUrl = buildUrl(`/article/${article.id}`).href
     // Feedly hides inline images whose URL matches the enclosure, so inline uses a separate URL.
-    const enclosureUrl = await getAbsoluteImageSrc(
-      article.data.featured.image,
-      site.data.origin,
-      enclosureFormat
-    )
+    const enclosureUrl = await getAbsoluteImageSrc(article.data.featured.image, enclosureFormat)
     const featuredImageHtml = await container.renderToString(FeedFeaturedImage, {
       props: {
         featured: article.data.featured,
-        imageUrl: await getAbsoluteImageSrc(article.data.featured.image, site.data.origin),
+        imageUrl: await getAbsoluteImageSrc(article.data.featured.image),
       },
     })
     const descriptionHtml = `<p>${escapeHtml(article.data.description)}</p>`
@@ -105,7 +99,7 @@ export const getFeed = async (): Promise<Feed> => {
         {
           name: author.data.name,
           email: author.data.email,
-          link: buildUrl(`/author/${author.id}`, site.data.origin).href,
+          link: buildUrl(`/author/${author.id}`).href,
         },
       ],
       image: {
@@ -217,15 +211,13 @@ const toWatchUrl = (url: string): string => {
  * Get the absolute src of the image service's copy of the given image.
  *
  * @param image - The image metadata to resolve.
- * @param origin - The site origin.
  * @param format - The output format, or the service's negotiated format when omitted.
  * @returns The absolute url of the image service's copy.
  */
 const getAbsoluteImageSrc = async (
   image: ImageMetadata,
-  origin: string,
   format?: ImageOutputFormat
 ): Promise<string> => {
   const result = await getImage({ src: image, format, layout: 'none' })
-  return buildUrl(result.src, origin).href
+  return buildUrl(result.src).href
 }

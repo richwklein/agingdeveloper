@@ -22,10 +22,5 @@ export const getSiteById = async (id: string): Promise<CollectionEntry<'site'>> 
   if (!site) {
     throw new Error(`Site ${id} is required`)
   }
-
-  // Keep content metadata aligned with Astro's configured site URL.
-  if (import.meta.env.SITE) {
-    site.data.origin = import.meta.env.SITE
-  }
   return site
 }

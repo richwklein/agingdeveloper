@@ -37,10 +37,7 @@ const modifiedDate = article.data.modified || article.data.published
 />
 <meta property="article:published_time" content={article.data.published.toISOString()} />
 <meta property="article:modified_time" content={modifiedDate.toISOString()} />
-<meta
-  property="article:author"
-  content={buildUrl(`/author/${article.data.author.id}`, site.data.origin)}
-/>
+<meta property="article:author" content={buildUrl(`/author/${article.data.author.id}`)} />
 <meta property="article:section" content={article.data.category} />
 {article.data.tags.map((tag: string) => (
   <meta property="article:tag" content={tag} />

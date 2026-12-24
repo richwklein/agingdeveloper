@@ -28,8 +28,8 @@ describe('linkExternal', () => {
     expect(link).toContain('data-link="external"')
   })
 
-  test('that it does not have prefetch', async () => {
-    expect(link).not.toContain('data-astro-prefetch')
+  test('that it disables prefetch', async () => {
+    expect(link).toContain('data-astro-prefetch="false"')
   })
 
   test('that the targets blank', async () => {

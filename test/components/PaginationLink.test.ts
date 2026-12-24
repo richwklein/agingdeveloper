@@ -25,9 +25,7 @@ describe('paginationLink', () => {
       className: 'test-class',
     })
     expect(result).toContain('test-class')
-    expect(result).toContain(
-      '<a data-link="internal" data-astro-prefetch="hover" target="_self" href="/page/2"'
-    )
+    expect(result).toContain('<a data-link="internal" target="_self" href="/page/2"')
     expect(result).toContain('<svg')
     expect(result).toContain('class="h-8 w-8"')
     expect(result).toContain('data-icon="bi:chevron-right"')

@@ -14,7 +14,7 @@ import { Icon } from 'astro-icon/components'
 <scroll-top class:list={['fixed right-8 bottom-8']}>
   <button
     class:list={[
-      'bg-secondary-main text-secondary-contrast rounded-full p-2 opacity-0 shadow-xl',
+      'bg-secondary-main text-secondary-contrast rounded-full p-2 opacity-0 shadow-xl transition-opacity duration-750',
       'hover:bg-secondary-dark focus:bg-secondary-dark',
     ]}
   >
@@ -39,11 +39,11 @@ import { Icon } from 'astro-icon/components'
         window.clearTimeout(timer)
         timer = window.setTimeout(() => {
           if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-            button?.classList.remove('fade-out')
-            button?.classList.add('fade-in')
+            button?.classList.remove('opacity-0')
+            button?.classList.add('opacity-100')
           } else {
-            button?.classList.remove('fade-in')
-            button?.classList.add('fade-out')
+            button?.classList.remove('opacity-100')
+            button?.classList.add('opacity-0')
           }
         }, 2.5)
       }

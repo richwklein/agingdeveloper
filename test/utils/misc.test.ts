@@ -71,6 +71,10 @@ describe('intersection', () => {
 })
 
 describe('buildUrl', () => {
+  test('that it defaults to the configured site', () => {
+    expect(buildUrl('/x').href).toEqual(new URL('/x', import.meta.env.SITE).href)
+  })
+
   const path: string = '/article/2024-11-11-article'
   const origin: string = 'http://localhost:4321'
   const full: string = origin + path

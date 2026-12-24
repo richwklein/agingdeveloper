@@ -18,7 +18,7 @@ interface Props {
   wordCount: number
 }
 
-const { article, author, wordCount, site } = Astro.props
+const { article, author, wordCount } = Astro.props
 const modifiedDate = article.data.modified ? article.data.modified : article.data.published
 ---
 
@@ -30,7 +30,7 @@ const modifiedDate = article.data.modified ? article.data.modified : article.dat
     '@type': 'BlogPosting',
     headline: article.data.title,
     description: article.data.description,
-    image: [buildUrl(article.data.featured.image.src, site.data.origin)],
+    image: [buildUrl(article.data.featured.image.src)],
     dateCreated: article.data.published.toISOString(),
     datePublished: article.data.published.toISOString(),
     dateModified: modifiedDate.toISOString(),
@@ -39,7 +39,7 @@ const modifiedDate = article.data.modified ? article.data.modified : article.dat
         '@type': 'Person',
         identifier: author.id,
         name: author.data.name,
-        url: buildUrl(`/author/${author.id}`, site.data.origin),
+        url: buildUrl(`/author/${author.id}`),
       },
     ],
     wordCount: wordCount,

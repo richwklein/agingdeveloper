@@ -35,7 +35,7 @@ crumbs.unshift({ name: site.data.title, path: '' })
         '@type': 'ListItem',
         position: index + 1,
         name: crumb.name,
-        item: buildUrl(crumb.path, site.data.origin),
+        item: buildUrl(crumb.path),
       }
     }),
   })}

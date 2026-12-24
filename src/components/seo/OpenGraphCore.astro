@@ -21,10 +21,10 @@ interface Props {
   path?: string
 }
 
-const { site, type, title, description, path = '' } = Astro.props
+const { type, title, description, path = '' } = Astro.props
 ---
 
 <meta property="og:type" content={type} />
-<meta property="og:url" content={buildUrl(path, site.data.origin)} />
+<meta property="og:url" content={buildUrl(path)} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

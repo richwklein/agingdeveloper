@@ -63,7 +63,7 @@ describe('articleJson', () => {
       throw new Error('Article is not defined')
     }
 
-    const imageUrl = buildUrl(article?.data.featured.image.src, site.data.origin)
+    const imageUrl = buildUrl(article?.data.featured.image.src)
     expect(linkedData).toContain(`"image":["${imageUrl.href}"]`)
   })
 
@@ -98,7 +98,7 @@ describe('articleJson', () => {
   })
 
   test('that it contains the author url', async () => {
-    expect(linkedData).toContain(`"url":"${buildUrl(`/author/${author.id}`, site.data.origin)}"`)
+    expect(linkedData).toContain(`"url":"${buildUrl(`/author/${author.id}`)}"`)
   })
 
   test('that it contains the word count', async () => {

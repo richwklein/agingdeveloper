@@ -35,7 +35,7 @@ describe('socialBar', () => {
   test('that it contains the links', async () => {
     socials.forEach((social) => {
       expect(socialBar).toContain(
-        `<a data-link="external" target="_blank" rel="noopener noreferrer" href="${social.url}"`
+        `<a data-link="external" data-astro-prefetch="false" target="_blank" rel="noopener noreferrer" href="${social.url}"`
       )
     })
   })

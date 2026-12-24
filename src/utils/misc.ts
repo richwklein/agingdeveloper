@@ -46,7 +46,7 @@ export const intersection = (first: string[], second: string[]): Set<string> => 
  * @param base - the origin.
  * @returns the full url.
  */
-export const buildUrl = (path: string, origin: URL | string): URL => {
+export const buildUrl = (path: string, origin: URL | string = import.meta.env.SITE): URL => {
   return new URL(path, origin)
 }
 

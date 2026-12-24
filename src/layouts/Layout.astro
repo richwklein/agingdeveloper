@@ -42,7 +42,7 @@ const analyticsId = DEPLOY_CONTEXT === 'production' ? ANALYTICS_TRACKING_ID : ''
         rel="alternate"
         type={type}
         title={`${data.title} - ${id.toUpperCase()}`}
-        href={buildUrl(path, site.data.origin)}
+        href={buildUrl(path)}
       />
     ))}
     <meta name="generator" content={Astro.generator} />
@@ -74,9 +74,9 @@ gtag('config', ${JSON.stringify(analyticsId)});`}
       </>
     ) : null}
   </head>
-  <body class="bg-primary-contrast text-fg-light dark:bg-primary-dark dark:text-fg-light">
+  <body class="flex min-h-dvh flex-col bg-primary-contrast text-fg-light dark:bg-primary-dark dark:text-fg-light">
     <PageHeader site={site} class:list={['mb-8']} />
-    <main class:list={['container mx-auto px-4 xl:max-w-(--breakpoint-xl)']}>
+    <main class="container mx-auto grow px-4 xl:max-w-(--breakpoint-xl)">
       <slot />
     </main>
     <PageFooter site={site} class:list={['mb-4', 'mt-8']} />

@@ -2,11 +2,9 @@
  * The page used to create the robots.txt file.
  */
 import { buildUrl } from '@utils/misc'
-import { getDefaultSite } from '@utils/site'
 import type { APIRoute } from 'astro'
 
-const site = await getDefaultSite()
-const url = buildUrl('sitemap-index.xml', site.data.origin)
+const url = buildUrl('sitemap-index.xml')
 
 const robotsTxt = `
 User-agent: *

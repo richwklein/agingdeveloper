@@ -57,7 +57,7 @@ describe('twitterCard', () => {
   })
 
   test('that it contains the image', async () => {
-    const imageUrl = buildUrl(image.src, site.data.origin)
+    const imageUrl = buildUrl(image.src)
     expect(content).toContain(`<meta name="twitter:image" content="${imageUrl.href}">`)
   })
 
