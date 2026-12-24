@@ -1,0 +1,51 @@
+---
+/**
+ * @name ArticleList
+ * Component for showing a titled sidebar list of article links.
+ *
+ * @param {Props} props - The properties.
+ * @return {Function} an Astro component factory function.
+ *
+ * @example
+ * <ArticleList title="Popular" icon="bi:fire" articles={popular} />
+ */
+import LinkInternal from '@components/LinkInternal.astro'
+import type { CollectionEntry } from 'astro:content'
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  title: string
+  icon: string
+  articles: CollectionEntry<'article'>[]
+  class?: string
+}
+
+const { title, icon, articles, class: className } = Astro.props
+const headingId = `${title.toLowerCase()}-articles`
+---
+
+{articles.length == 0 ? null : (
+  <aside class:list={['min-w-72 p-2', className]} aria-labelledby={headingId}>
+    <h4
+      id={headingId}
+      class:list={[
+        'flex items-center gap-x-2 border-b border-stone-500 pb-1',
+        'text-base leading-relaxed font-bold',
+      ]}
+    >
+      <Icon name={icon} class:list={['h-5 w-5']} aria-hidden="true" />
+      {title}
+    </h4>
+    <ol>
+      {articles.map((article) => (
+        <li>
+          <article class:list={['text-base']}>
+            <LinkInternal to={`/article/${article.id}`} class:list={['hover:underline']}>
+              <h5 class:list={['text-base my-2 block']}>{article.data.title}</h5>
+            </LinkInternal>
+          </article>
+        </li>
+      ))}
+    </ol>
+  </aside>
+)}
