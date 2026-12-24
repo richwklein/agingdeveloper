@@ -1,0 +1,25 @@
+---
+/**
+ * @name FeedImageMdx
+ * Feed counterpart to ImageMdx. Renders a plain img without srcset, placeholders or lazy loading.
+ *
+ * @param {Props} props - The image props passed by the mdx renderer.
+ * @return {Function} an Astro component factory function.
+ */
+import type { ImageMetadata } from 'astro'
+import { getImage } from 'astro:assets'
+
+interface Props {
+  src: ImageMetadata | string
+  alt?: string
+  title?: string
+}
+
+const { src, alt = '', title } = Astro.props
+const image =
+  typeof src === 'string'
+    ? { src }
+    : { src: (await getImage({ src, layout: 'none' })).src, width: src.width, height: src.height }
+---
+
+<img src={image.src} alt={alt} title={title} width={image.width} height={image.height} />

@@ -1,4 +1,7 @@
+import { render } from 'astro:content'
 import { beforeEach, describe, expect, test, vi } from 'vitest'
+
+import FeedArticle from '../fixtures/feed-article.mdx'
 
 const { mockGetArticles, mockGetDefaultSite, mockGetImage } = vi.hoisted(() => {
   return {
@@ -34,6 +37,7 @@ import { feedInfo, getFeed, renderAtom } from '@utils/feed'
 describe('getFeed', () => {
   beforeEach(() => {
     vi.clearAllMocks()
+    vi.mocked(render).mockResolvedValue({ Content: FeedArticle } as any)
 
     mockGetDefaultSite.mockResolvedValue({
       id: 'mock-site-1',
@@ -51,13 +55,6 @@ describe('getFeed', () => {
     mockGetArticles.mockResolvedValue([
       {
         id: 'mock-feed-article',
-        body: [
-          'Intro paragraph.',
-          '',
-          '![Inline image](/_astro/inline-image.jpg)',
-          '',
-          '[Relative link](/about)',
-        ].join('\n'),
         data: {
           title: 'Mock Feed Article',
           description: 'Mock feed description',
@@ -107,6 +104,55 @@ describe('getFeed', () => {
     expect(bodyIndex).toBeGreaterThan(imageIndex)
   })
 
+  test('renders mdx components, highlighted code, and absolute anchors without page-only markup', async () => {
+    const feed = await getFeed()
+    const html: string = JSON.parse(feed.json1()).items[0].content_html
+    const content = html.slice(html.indexOf('<p>Intro paragraph.</p>'))
+
+    expect(render).toHaveBeenCalledWith(expect.objectContaining({ id: 'mock-feed-article' }))
+    expect(content).toContain('role="alert"')
+    expect(content).toContain('Heads up')
+    expect(content).not.toContain('<Alert')
+    expect(content).toMatch(/<pre style="[^"]*background-color:/)
+    expect(content).toMatch(/<span style="color:/)
+    expect(content).toContain('href="https://feed.example.com/article/mock-feed-article#section"')
+    expect(content).not.toContain('class=')
+    expect(content).not.toContain('data-')
+    expect(content).not.toContain('<svg')
+    expect(content).not.toContain('srcset')
+  })
+
+  test('replaces iframe embeds with links to the video', async () => {
+    const feed = await getFeed()
+    const content: string = JSON.parse(feed.json1()).items[0].content_html
+
+    expect(content).not.toContain('<iframe')
+    expect(content).toContain(
+      '<a href="https://www.youtube.com/watch?v=InULYfJHKI0">Sing Gently</a>'
+    )
+  })
+
+  test('includes the LLM disclaimer between the featured image and body when enhanced', async () => {
+    const [article] = await mockGetArticles()
+    mockGetArticles.mockResolvedValue([{ ...article, data: { ...article.data, enhanced: true } }])
+
+    const feed = await getFeed()
+    const content: string = JSON.parse(feed.json1()).items[0].content_html
+
+    const imageIndex = content.indexOf('featured-image.jpg')
+    const disclaimerIndex = content.indexOf('Disclaimer:')
+    const bodyIndex = content.indexOf('<p>Intro paragraph.</p>')
+    expect(disclaimerIndex).toBeGreaterThan(imageIndex)
+    expect(bodyIndex).toBeGreaterThan(disclaimerIndex)
+  })
+
+  test('omits the LLM disclaimer when the article is not enhanced', async () => {
+    const feed = await getFeed()
+    const content: string = JSON.parse(feed.json1()).items[0].content_html
+
+    expect(content).not.toContain('Disclaimer:')
+  })
+
   test('keeps inline markdown links and images absolute in feed content', async () => {
     const feed = await getFeed()
     const json = JSON.parse(feed.json1())
@@ -137,7 +183,6 @@ describe('getFeed', () => {
     mockGetArticles.mockResolvedValue([
       {
         id: 'mock-feed-article-query',
-        body: '![Inline image](/_astro/inline-image.jpg?v=999)',
         data: {
           title: 'Mock Feed Article Query',
           description: 'Mock feed description with query image',

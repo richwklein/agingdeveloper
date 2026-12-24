@@ -1,18 +1,21 @@
+import { getContainerRenderer as getMdxRenderer } from '@astrojs/mdx/container-renderer'
+import Alert from '@components/Alert.astro'
 import FeedFeaturedImage from '@components/FeedFeaturedImage.astro'
-import type { GetImageResult, ImageOutputFormat } from 'astro'
+import FeedImageMdx from '@components/FeedImageMdx.astro'
+import LLMDisclaimer from '@components/LLMDisclaimer.astro'
+import type { ImageMetadata, ImageOutputFormat } from 'astro'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { getImage } from 'astro:assets'
-import { type CollectionEntry, getCollection } from 'astro:content'
+import { loadRenderers } from 'astro:container'
+import { type CollectionEntry, getCollection, render } from 'astro:content'
 import { Feed } from 'feed'
-import MarkdownIt from 'markdown-it'
 import sanitizeHtml from 'sanitize-html'
 
 import { getArticles } from './article'
-import { normalizeImageKey } from './image'
 import { buildUrl } from './misc'
 import { getDefaultSite } from './site'
 
-const parser = new MarkdownIt()
+const feedComponents = { img: FeedImageMdx, Alert }
 const enclosureFormat: ImageOutputFormat = 'jpg'
 const enclosureType = 'image/jpeg'
 
@@ -35,18 +38,17 @@ export const getFeed = async (): Promise<Feed> => {
   const authors = await getCollection('author')
   const articles = await getArticles()
 
-  // load the images for the feed
-  const imageCollection = new FeedImageCollection(site)
-  await imageCollection.loadImages()
-  const container = await AstroContainer.create()
+  const container = await AstroContainer.create({
+    renderers: await loadRenderers([getMdxRenderer()]),
+  })
 
   const feed: Feed = new Feed({
     title: site.data.title,
     description: site.data.tagline,
     id: buildUrl('', site.data.origin).href,
     link: buildUrl('', site.data.origin).href,
-    image: imageCollection.getImageSrc(site.data.avatar.src),
-    favicon: imageCollection.getImageSrc(site.data.icon.src),
+    image: await getAbsoluteImageSrc(site.data.avatar, site.data.origin),
+    favicon: await getAbsoluteImageSrc(site.data.icon, site.data.origin),
     feedLinks: Object.fromEntries(
       feedInfo.map(({ id, path }) => [id, buildUrl(path, site.data.origin).href])
     ),
@@ -70,20 +72,27 @@ export const getFeed = async (): Promise<Feed> => {
       (author: CollectionEntry<'author'>) => author.id == article.data.author.id
     )[0]
 
-    const articlePath = `/article/${article.id}`
-    const articleUrl = buildUrl(articlePath, site.data.origin).href
+    const articleUrl = buildUrl(`/article/${article.id}`, site.data.origin).href
     // Feedly hides inline images whose URL matches the enclosure, so inline uses a separate URL.
-    const enclosureUrl = await imageCollection.getOptimizedImageSrc(
+    const enclosureUrl = await getAbsoluteImageSrc(
       article.data.featured.image,
+      site.data.origin,
       enclosureFormat
     )
     const featuredImageHtml = await container.renderToString(FeedFeaturedImage, {
       props: {
         featured: article.data.featured,
-        imageUrl: await imageCollection.getOptimizedImageSrc(article.data.featured.image),
+        imageUrl: await getAbsoluteImageSrc(article.data.featured.image, site.data.origin),
       },
     })
     const descriptionHtml = `<p>${escapeHtml(article.data.description)}</p>`
+    const disclaimerHtml = article.data.enhanced
+      ? await container.renderToString(LLMDisclaimer)
+      : ''
+    const { Content } = await render(article)
+    const bodyHtml = await container.renderToString(Content, {
+      props: { components: feedComponents },
+    })
 
     feed.addItem({
       title: article.data.title,
@@ -106,32 +115,7 @@ export const getFeed = async (): Promise<Feed> => {
       content:
         descriptionHtml +
         featuredImageHtml +
-        sanitizeHtml(parser.render(article.body || ''), {
-          allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
-          transformTags: {
-            img: (tagName, attribs) => {
-              const { src } = attribs
-              const result = {
-                tagName,
-                attribs: {
-                  ...attribs,
-                  src: imageCollection.getArticleImageSrc(src, articlePath),
-                },
-              }
-              return result
-            },
-            a: (tagName, attribs) => {
-              const { href } = attribs
-              return {
-                tagName,
-                attribs: {
-                  ...attribs,
-                  href: buildUrl(href, articleUrl).href,
-                },
-              }
-            },
-          },
-        }),
+        absolutizeContent(disclaimerHtml + bodyHtml, articleUrl),
     })
   }
 
@@ -171,118 +155,77 @@ const escapeHtml = (unsafe: string): string => {
 }
 
 /**
- * Class to access images for the feed.
+ * Sanitize rendered article HTML for feed readers and make its links and images absolute.
  *
- * This class will load all images from the content/article directory and the site entry.
- * The images will be stored in a map with a normalized key that can be looked up based
- * on the src supplied.
+ * @param html - The rendered HTML.
+ * @param baseUrl - The URL that relative references resolve against.
+ * @returns The sanitized HTML.
  */
-class FeedImageCollection {
-  private images: Map<string, GetImageResult> = new Map()
-  private site: CollectionEntry<'site'>
-  private cwd: string
+const absolutizeContent = (html: string, baseUrl: string): string => {
+  const absolutize = (tagName: string, attribs: sanitizeHtml.Attributes, name: 'href' | 'src') => ({
+    tagName,
+    attribs: attribs[name]
+      ? { ...attribs, [name]: buildUrl(attribs[name], baseUrl).href }
+      : attribs,
+  })
 
-  constructor(site: CollectionEntry<'site'>) {
-    this.site = site
-    this.cwd = process.cwd()
-  }
+  return sanitizeHtml(html, {
+    allowedTags: sanitizeHtml.defaults.allowedTags.concat(['img']),
+    allowedAttributes: {
+      ...sanitizeHtml.defaults.allowedAttributes,
+      pre: ['style'],
+      code: ['style'],
+      span: ['style'],
+      div: ['role'],
+    },
+    allowedStyles: {
+      '*': {
+        color: [/^#[0-9a-f]{3,8}$/i],
+        'background-color': [/^#[0-9a-f]{3,8}$/i],
+        'font-style': [/^(italic|normal)$/],
+        'font-weight': [/^(bold|normal|\d{3})$/],
+      },
+    },
+    transformTags: {
+      a: (tagName, attribs) => absolutize(tagName, attribs, 'href'),
+      img: (tagName, attribs) => absolutize(tagName, attribs, 'src'),
+      // Most feed readers strip iframes, so embeds become links to their source.
+      iframe: (_, attribs): sanitizeHtml.Tag => {
+        const href = attribs.src ? toWatchUrl(buildUrl(attribs.src, baseUrl).href) : ''
+        return {
+          tagName: 'a',
+          attribs: href ? { href } : {},
+          text: attribs.title || href,
+        }
+      },
+    },
+  })
+}
 
-  /**
-   * Load the images for later retrieval.
-   */
-  async loadImages() {
-    const imageGlobs = import.meta.glob<{ default: ImageMetadata }>(
-      '/content/article/**/*.{jpeg,jpg,png,gif,svg,webp}'
-    )
+/**
+ * Convert a YouTube embed URL to its watch page URL.
+ *
+ * @param url - The absolute embed URL.
+ * @returns The watch URL, or the original URL when it isn't a YouTube embed.
+ */
+const toWatchUrl = (url: string): string => {
+  const match = url.match(/^https:\/\/(?:www\.)?youtube(?:-nocookie)?\.com\/embed\/([\w-]+)/)
+  return match ? `https://www.youtube.com/watch?v=${match[1]}` : url
+}
 
-    // first load the images from the site entry
-    this.images.set(
-      this.normalizeKey(this.site.data.avatar.src),
-      await getImage({ src: this.site.data.avatar, layout: 'none' })
-    )
-    this.images.set(
-      this.normalizeKey(this.site.data.icon.src),
-      await getImage({ src: this.site.data.icon, layout: 'none' })
-    )
-
-    // load all the images that are in the article directory
-    for (const key of Object.keys(imageGlobs)) {
-      const metadata = await imageGlobs[key]().then((result) => result.default)
-      this.images.set(this.normalizeKey(key), await getImage({ src: metadata, layout: 'none' }))
-    }
-  }
-
-  /**
-   * Get the absolute image src for an image referenced by an article.
-   *
-   * This will return the image url for the given src. If the image isn't found the
-   * original src is returned.
-   *
-   * @param src - The src to lookup.
-   * @param articlePath - The path to the article
-   * @returns The image url or empty if not found.
-   */
-  getArticleImageSrc(src: string, articlePath: string): string {
-    if (src.startsWith('http') || src.startsWith('data')) {
-      return src
-    }
-
-    let key = this.normalizeKey(src).replace(/^.\//, '')
-    key = key.startsWith(articlePath) ? key : `${articlePath}/${key}`
-    const image = this.images.get(key)
-    if (image) {
-      return buildUrl(image.src, this.site.data.origin).href
-    } else if (src.startsWith('/_astro/')) {
-      return buildUrl(src, this.site.data.origin).href
-    }
-    return src
-  }
-
-  /**
-   * Get the absolute image src for the given src.
-   *
-   * This will return the image url for the given src. If the image is not found, it will
-   * return the original src.
-   *
-   * @param src - The src to lookup.
-   * @returns The image url or empty if not found.
-   */
-  getImageSrc(src: string): string {
-    const key = this.normalizeKey(src)
-    const image = this.images.get(key)
-    if (image) {
-      return buildUrl(image.src, this.site.data.origin).href
-    }
-    return src
-  }
-
-  /**
-   * Get the absolute src for the image service's copy of the given image.
-   *
-   * @param image - The image metadata to resolve.
-   * @param format - The output format, or the service's negotiated format when omitted.
-   * @returns The absolute url of the image service's copy.
-   */
-  async getOptimizedImageSrc(image: ImageMetadata, format?: ImageOutputFormat): Promise<string> {
-    const result = await getImage({ src: image, format, layout: 'none' })
-    return buildUrl(result.src, this.site.data.origin).href
-  }
-
-  /**
-   * Normalize the key to be used in the image map.
-   *
-   * This will remove the leading `/@fs`, working directory, and /content as well as
-   *  the trailing ?v=1234.
-   *
-   * @param key the key to normalize
-   * @returns The normalized key
-   */
-  private normalizeKey(key: string): string {
-    return normalizeImageKey(key)
-      .replace(this.cwd, '')
-      .replace(/^\/content/, '')
-      .replace(/^\/article\/(\d{4})\/([^/]+)/, (_, year, rest) => {
-        return `/article/${year}-${rest}`
-      })
-  }
+/**
+ * Get the absolute src of the image service's copy of the given image.
+ *
+ * @param image - The image metadata to resolve.
+ * @param origin - The site origin.
+ * @param format - The output format, or the service's negotiated format when omitted.
+ * @returns The absolute url of the image service's copy.
+ */
+const getAbsoluteImageSrc = async (
+  image: ImageMetadata,
+  origin: string,
+  format?: ImageOutputFormat
+): Promise<string> => {
+  const result = await getImage({ src: image, format, layout: 'none' })
+  return buildUrl(result.src, origin).href
 }
