@@ -58,11 +58,6 @@ export default defineConfig({
         context: 'server',
         default: siteUrl,
       }),
-      CACHE_MAX_AGE: envField.number({
-        access: 'public',
-        context: 'server',
-        default: 60 * 60 * 24,
-      }),
       ANALYTICS_TRACKING_ID: envField.string({
         access: 'public',
         context: 'client',
