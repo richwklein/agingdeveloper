@@ -1,4 +1,5 @@
 import {
+  articleTransition,
   getArticleById,
   getArticles,
   getArticlesByAuthor,
@@ -8,6 +9,15 @@ import {
   getRelatedArticles,
 } from '@utils/article'
 import { describe, expect, test } from 'vitest'
+
+describe('articleTransition', () => {
+  test('that it prefixes the id and sets the shared class', () => {
+    expect(articleTransition('2026-04-26-post')).toEqual({
+      name: 'article-2026-04-26-post',
+      class: 'article-image',
+    })
+  })
+})
 
 describe('getArticles', () => {
   test('that it returns an array of articles', async () => {

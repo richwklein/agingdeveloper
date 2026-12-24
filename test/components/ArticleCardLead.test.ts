@@ -63,6 +63,13 @@ describe('articleCardLead', () => {
     expect(html).toContain('lg:drop-shadow-lg')
   })
 
+  test('names the image for the article view transition', async () => {
+    const html = await renderCard()
+
+    expect(html).toContain(`view-transition-name:article-${article.id}`)
+    expect(html).toContain('view-transition-class:article-image')
+  })
+
   test('adds custom classes when provided', async () => {
     const html = await renderCard('test-class')
 

@@ -26,10 +26,12 @@ interface Props {
     }
   }
   class?: string
+  transition?: { name: string; class?: string }
 }
 const {
   featured: { image, author, site },
   class: className,
+  transition,
 } = Astro.props
 const alt = author ? author.name : 'unknown'
 ---
@@ -42,6 +44,7 @@ const alt = author ? author.name : 'unknown'
         image={image}
         alt={alt}
         width={1280}
+        transition={transition}
         priority
       />
     </div>

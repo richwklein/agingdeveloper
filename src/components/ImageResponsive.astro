@@ -17,6 +17,7 @@ interface Props {
   layout?: ImageTransform['layout']
   quality?: ImageTransform['quality']
   class?: string
+  transition?: { name: string; class?: string }
 }
 
 const {
@@ -32,10 +33,15 @@ const {
   layout,
   quality = 60,
   class: className,
+  transition,
 } = Astro.props
 
 const placeholder = await createBlurDataUrl(image)
-const style = placeholder ? { backgroundImage: `url("${placeholder}")`, color: 'transparent' } : {}
+const style = {
+  ...(placeholder ? { backgroundImage: `url("${placeholder}")`, color: 'transparent' } : {}),
+  ...(transition ? { viewTransitionName: transition.name } : {}),
+  ...(transition?.class ? { viewTransitionClass: transition.class } : {}),
+}
 const placeholderAttributes = placeholder ? { [PLACEHOLDER_ATTRIBUTE]: '' } : {}
 ---
 

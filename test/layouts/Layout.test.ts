@@ -116,6 +116,12 @@ describe('layout', () => {
     expect(html.match(/<link rel="preload"[^>]*as="font"[^>]*>/g) ?? []).toHaveLength(1)
   })
 
+  test('renders the site header as a direct child of body', async () => {
+    const html = await render()
+
+    expect(html).toMatch(/<body[^>]*>\s*<header/)
+  })
+
   test('leaves the chalkboard font to the pages that use it', async () => {
     const html = await render()
 
