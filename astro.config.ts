@@ -41,9 +41,9 @@ export default defineConfig({
     },
     {
       provider: localNpmFontProvider(),
-      name: 'Architects Daughter',
-      cssVariable: '--font-architects-daughter',
-      options: { package: '@fontsource/architects-daughter' },
+      name: 'Gaegu',
+      cssVariable: '--font-gaegu',
+      options: { package: '@fontsource/gaegu' },
     },
   ],
   env: {

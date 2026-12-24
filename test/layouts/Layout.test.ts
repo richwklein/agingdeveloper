@@ -119,6 +119,6 @@ describe('layout', () => {
   test('leaves the chalkboard font to the pages that use it', async () => {
     const html = await render()
 
-    expect(html).not.toContain('Architects Daughter')
+    expect(html).not.toContain('Gaegu')
   })
 })

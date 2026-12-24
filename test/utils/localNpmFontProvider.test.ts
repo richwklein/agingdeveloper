@@ -13,7 +13,7 @@ describe('localNpmFontProvider', () => {
     ['Noto Sans Georgian', '@fontsource/noto-sans-georgian'],
     ['Noto Serif Georgian', '@fontsource/noto-serif-georgian'],
     ['Fira Code', '@fontsource/fira-code'],
-    ['Architects Daughter', '@fontsource/architects-daughter'],
+    ['Gaegu', '@fontsource/gaegu'],
   ])('resolves local files and preserves metadata for %s', async (familyName, packageName) => {
     const fetchSpy = vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('Unexpected fetch'))
     const provider = localNpmFontProvider()
