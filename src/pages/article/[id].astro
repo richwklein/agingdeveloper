@@ -6,9 +6,7 @@ import Alert from '@components/Alert.astro'
 import ArticleByLine from '@components/ArticleByLine.astro'
 import ArticleImage from '@components/ArticleImage.astro'
 import ArticleLicense from '@components/ArticleLicense.astro'
-import ArticlePopular from '@components/ArticlePopular.astro'
-import ArticleRecent from '@components/ArticleRecent.astro'
-import ArticleRelated from '@components/ArticleRelated.astro'
+import ArticleList from '@components/ArticleList.astro'
 import ArticleTagGrid from '@components/ArticleTagGrid.astro'
 import ArticleTimeToRead from '@components/ArticleTimeToRead.astro'
 import ArticleTitle from '@components/ArticleTitle.astro'
@@ -21,7 +19,7 @@ import OpenGraphArticle from '@components/seo/OpenGraphArticle.astro'
 import SeoBasic from '@components/seo/SeoBasic.astro'
 import TwitterCard from '@components/seo/TwitterCard.astro'
 import Layout from '@layouts/Layout.astro'
-import { getArticles } from '@utils/article'
+import { getArticles, getPopularArticles, getRelatedArticles } from '@utils/article'
 import { getDefaultSite } from '@utils/site'
 import type { CollectionEntry } from 'astro:content'
 import { getEntry } from 'astro:content'
@@ -53,6 +51,10 @@ const data = article.data
 const author = await getEntry(data.author)
 
 const { Content, remarkPluginFrontmatter: frontmatter } = await render(article)
+
+const related = await getRelatedArticles(article, 4)
+const popular = await getPopularArticles(5)
+const recent = await getArticles(5, article.id)
 ---
 
 <Layout site={site}>
@@ -101,9 +103,19 @@ const { Content, remarkPluginFrontmatter: frontmatter } = await render(article)
           minutes={frontmatter.readTime.minutes}
           words={frontmatter.readTime.words}
         />
-        <ArticleRelated article={article} class:list={['mt-10']} />
-        <ArticlePopular class:list={['mt-8']} />
-        <ArticleRecent article={article} class:list={['mt-8']} />
+        <ArticleList
+          title="Related"
+          icon="bi:diagram-3"
+          articles={related}
+          class:list={['mt-10']}
+        />
+        <ArticleList title="Popular" icon="bi:fire" articles={popular} class:list={['mt-10']} />
+        <ArticleList
+          title="Recent"
+          icon="bi:clock-history"
+          articles={recent}
+          class:list={['mt-10']}
+        />
       </div>
     </div>
     <ArticleTagGrid category={data.category} tags={data.tags} class:list={['mt-4']} />
