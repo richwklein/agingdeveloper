@@ -22,6 +22,12 @@ describe('themeSwitcher', () => {
     expect(html).toContain('>Dark</option>')
   })
 
+  test('hides the control when scripting is unavailable', async () => {
+    const html = await render()
+
+    expect(html).toContain('noscript:hidden')
+  })
+
   test('renders state icons and dropdown chevron', async () => {
     const html = await render()
 

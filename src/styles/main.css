@@ -114,3 +114,58 @@ body > header {
   height: 100%;
   object-fit: cover;
 }
+
+@keyframes scroll-reveal {
+  from {
+    opacity: 0;
+    visibility: hidden;
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@utility scroll-reveal {
+  @supports (animation-timeline: scroll()) {
+    animation: scroll-reveal linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100px;
+  }
+
+  @supports not (animation-timeline: scroll()) {
+    @media (scripting: enabled) {
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 300ms,
+        visibility 300ms allow-discrete;
+
+      scroll-top[data-revealed] & {
+        opacity: 1;
+        visibility: visible;
+      }
+    }
+  }
+}
+
+@utility search-results {
+  margin: 0;
+  padding: 0;
+  inset: auto;
+
+  @supports (anchor-name: --x) {
+    top: anchor(bottom);
+    left: anchor(left);
+    width: anchor-size(width);
+    margin-top: 0.5rem;
+  }
+
+  @supports not (anchor-name: --x) {
+    position: fixed;
+    top: 5rem;
+    inset-inline: 1rem;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+}

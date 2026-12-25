@@ -11,49 +11,27 @@
 import { Icon } from 'astro-icon/components'
 ---
 
-<scroll-top class:list={['fixed right-8 bottom-8']}>
-  <button
-    class:list={[
-      'bg-secondary-main text-secondary-contrast rounded-full p-2 opacity-0 shadow-xl transition-opacity duration-750',
-      'hover:bg-secondary-dark focus:bg-secondary-dark',
-    ]}
-  >
-    <Icon title="Scroll to Top" name="bi:chevron-up" class:list={['h-6 w-6']} />
-  </button>
+<scroll-top>
+  <div class:list={['fixed right-8 bottom-8']}>
+    <a
+      href="#top"
+      class:list={[
+        'scroll-reveal bg-secondary-main text-secondary-contrast block rounded-full p-2 shadow-xl',
+        'hover:bg-secondary-dark focus:bg-secondary-dark',
+      ]}
+    >
+      <Icon title="Scroll to Top" name="bi:chevron-up" class:list={['h-6 w-6']} />
+    </a>
+  </div>
+  <div
+    data-scroll-sentinel
+    aria-hidden="true"
+    class="pointer-events-none absolute top-[100px] h-px w-px"
+  ></div>
 </scroll-top>
 
 <script>
-  // Define the behaviour for our new type of HTML element.
-  class ScrollTop extends HTMLElement {
-    constructor() {
-      super()
+  import { defineScrollTop } from '@utils/scrollTop'
 
-      let timer: number
-      const button = this.querySelector('button')
-      button?.addEventListener('click', () => {
-        window.clearTimeout(timer)
-        window.scrollTo({ top: 0, left: 0, behavior: 'smooth' })
-      })
-
-      const showButton = () => {
-        window.clearTimeout(timer)
-        timer = window.setTimeout(() => {
-          if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
-            button?.classList.remove('opacity-0')
-            button?.classList.add('opacity-100')
-          } else {
-            button?.classList.remove('opacity-100')
-            button?.classList.add('opacity-0')
-          }
-        }, 2.5)
-      }
-
-      window.onscroll = () => {
-        showButton()
-      }
-    }
-  }
-
-  // Tell the browser to use our ScrollTop class for <scroll-top> elements.
-  customElements.define('scroll-top', ScrollTop)
+  defineScrollTop()
 </script>

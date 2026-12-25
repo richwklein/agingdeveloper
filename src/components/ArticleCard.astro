@@ -26,11 +26,11 @@ const { article, priority, class: className } = Astro.props
 const { remarkPluginFrontmatter: frontmatter } = await render(article)
 ---
 
-<LinkInternal to={`/article/${article.id}`} class="block h-full">
+<LinkInternal to={`/article/${article.id}`} class="@container block h-full">
   <article
     class:list={[
       'border-stroke-light bg-card-light flex h-full flex-col overflow-hidden rounded-md border',
-      'xl:max-h-60 xl:flex-row-reverse',
+      '@xl:max-h-60 @xl:flex-row-reverse',
       'hover:bg-card-main hover:shadow-xs',
       'focus:bg-card-main focus:shadow-xs',
       className,
@@ -42,20 +42,16 @@ const { remarkPluginFrontmatter: frontmatter } = await render(article)
       width={768}
       sizes={`
         (min-width: 1280px) 180px,
-        (min-width: 1024px) 500px,
-        (min-width: 768px) 768px,
-        (min-width: 640px) 640px,
-        420px
+        (min-width: 1024px) 484px,
+        (min-width: 640px) 180px,
+        (min-width: 420px) 388px,
+        calc(100vw - 2rem)
       `}
       priority={priority}
       transition={articleTransition(article.id)}
       class:list={[
         'aspect-ultrawide w-full object-cover object-center',
-        'xs:w-[420px]',
-        'sm:w-[640px]',
-        'md:w-[768px]',
-        'lg:w-[500px]',
-        'xl:aspect-3/4 xl:w-[180px]',
+        '@xl:aspect-3/4 @xl:w-[180px]',
       ]}
     />
     <div class:list={['flex-1 px-4 pt-3 pb-2']}>

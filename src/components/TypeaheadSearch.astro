@@ -1,4 +1,5 @@
 ---
+import { nextSearchId } from '@utils/searchId'
 import { Icon } from 'astro-icon/components'
 
 interface Props {
@@ -16,18 +17,22 @@ const {
 } = Astro.props
 
 const isHeader = variant === 'header'
+const id = nextSearchId()
+const listId = `search-${id}`
+const anchorName = `--search-${id}`
 ---
 
-<typeahead-search>
-  <div
+<typeahead-search class="noscript:hidden">
+  <search
     data-search-container
-    role="search"
     aria-label={ariaLabel}
-    class:list={['relative', className]}
+    style={`anchor-name: ${anchorName}`}
+    class:list={['relative block', className]}
   >
     <input
-      type="text"
+      type="search"
       data-search-input
+      aria-controls={listId}
       placeholder={placeholder}
       aria-label={ariaLabel}
       class:list={[
@@ -53,128 +58,24 @@ const isHeader = variant === 'header'
       />
     </div>
     <ul
+      id={listId}
       data-search-result
+      popover="manual"
+      style={`position-anchor: ${anchorName}`}
       class:list={[
-        'absolute inset-x-0 top-full z-10 mt-2 hidden w-full overflow-y-auto',
+        'search-results overflow-y-auto',
+        'opacity-0 transition-[opacity,display,overlay] transition-discrete duration-150 open:opacity-100 starting:open:opacity-0 motion-reduce:transition-none',
         'border-stroke-light bg-primary-contrast text-fg-light dark:border-stroke-main dark:bg-primary-dark',
         'focus:ring-focus-main focus:ring-2 focus:outline-hidden',
         isHeader ? 'max-h-72 rounded-lg border shadow-xl' : 'max-h-48 rounded-md border shadow-lg',
       ]}
     ></ul>
-  </div>
+    <p class="sr-only" aria-live="polite" data-search-status></p>
+  </search>
 </typeahead-search>
 
 <script>
-  import { renderSearchResultItem } from '@utils/searchResult'
-  import type { SearchableArticle, SearchIndexPayload } from '@utils/searchTypes'
-  import { searchKeys } from '@utils/searchTypes'
-  import Fuse from 'fuse.js'
+  import { defineTypeaheadSearch } from '@utils/typeaheadSearch'
 
-  class TypeaheadSearch extends HTMLElement {
-    list: HTMLUListElement | null = null
-    input: HTMLInputElement | null = null
-    blurTimeout: number | null = null
-    fusePromise: Promise<Fuse<SearchableArticle>> | undefined
-
-    constructor() {
-      super()
-
-      this.list = this.querySelector<HTMLUListElement>('[data-search-result]')
-      this.input = this.querySelector<HTMLInputElement>('[data-search-input]')
-
-      if (this.input) {
-        this.input.addEventListener('input', this.onInput.bind(this))
-        this.input.addEventListener('focus', this.onFocus.bind(this))
-        this.input.addEventListener('blur', this.onBlur.bind(this))
-      }
-
-      if (this.list) {
-        this.list.addEventListener('mousedown', (e) => e.preventDefault())
-        this.list.addEventListener('focusin', this.onListFocus.bind(this))
-        this.list.addEventListener('focusout', this.onListBlur.bind(this))
-      }
-    }
-
-    loadFuse() {
-      if (!this.fusePromise) {
-        this.fusePromise = fetch('/fuse.json')
-          .then(async (response) => {
-            if (!response.ok) {
-              throw new Error(`Unable to load search index: ${response.status}`)
-            }
-
-            const payload = (await response.json()) as SearchIndexPayload
-            const index = Fuse.parseIndex<SearchableArticle>(payload.index)
-            return new Fuse(payload.list, { keys: [...searchKeys] }, index)
-          })
-          .catch((error) => {
-            this.fusePromise = undefined
-            throw error
-          })
-      }
-
-      return this.fusePromise
-    }
-
-    async onInput(e: Event) {
-      const { list } = this
-      if (!list) {
-        return
-      }
-
-      const query = (e.target as HTMLInputElement).value.trim()
-
-      if (!query) {
-        list.innerHTML = ''
-        list.classList.add('hidden')
-        return
-      }
-
-      const fuse = await this.loadFuse()
-
-      const results = fuse.search(query)
-
-      if (results.length <= 0) {
-        list.innerHTML = ''
-        list.classList.add('hidden')
-      } else {
-        list.innerHTML = results.map(({ item }) => renderSearchResultItem(item)).join('')
-        list.classList.remove('hidden')
-      }
-    }
-
-    onFocus(e: FocusEvent) {
-      this.cancelTimeout()
-      this.onInput(e)
-    }
-
-    onBlur() {
-      const { list } = this
-      this.blurTimeout = window.setTimeout(() => {
-        if (list) {
-          list.classList.add('hidden')
-        }
-      }, 100)
-    }
-
-    onListFocus() {
-      this.cancelTimeout()
-    }
-
-    onListBlur(e: FocusEvent) {
-      if (this.list?.contains(e.relatedTarget as Node)) {
-        return // Prevent hiding if the focus moves to an anchor inside the list
-      }
-      this.onBlur()
-    }
-
-    cancelTimeout() {
-      if (this.blurTimeout) {
-        clearTimeout(this.blurTimeout)
-        this.blurTimeout = null
-      }
-    }
-  }
-
-  customElements.define('typeahead-search', TypeaheadSearch)
+  defineTypeaheadSearch()
 </script>

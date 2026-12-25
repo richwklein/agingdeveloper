@@ -60,7 +60,7 @@ describe('articleCard', () => {
   test('stretches the link to fill the grid cell', async () => {
     const html = await renderCard()
 
-    expect(html).toContain('class="block h-full"')
+    expect(html).toContain('block h-full')
   })
 
   test('lays out the card as a full-height column so siblings match height', async () => {
@@ -71,11 +71,12 @@ describe('articleCard', () => {
     expect(html).toMatch(/<article[^>]*class="[^"]*\bflex-col\b[^"]*"/)
   })
 
-  test('switches to a constrained horizontal layout at xl', async () => {
+  test('switches to a constrained horizontal layout from a 36rem container', async () => {
     const html = await renderCard()
 
-    expect(html).toMatch(/<article[^>]*class="[^"]*\bxl:flex-row-reverse\b[^"]*"/)
-    expect(html).toMatch(/<article[^>]*class="[^"]*\bxl:max-h-60\b[^"]*"/)
+    expect(html).toContain('@container')
+    expect(html).toMatch(/<article[^>]*class="[^"]*@xl:flex-row-reverse\b[^"]*"/)
+    expect(html).toMatch(/<article[^>]*class="[^"]*@xl:max-h-60\b[^"]*"/)
   })
 
   test('lets the content region absorb slack so the card paints full height', async () => {
@@ -95,6 +96,9 @@ describe('articleCard', () => {
     const html = await renderCard()
 
     expect(html).toContain('(min-width: 1280px) 180px')
+    expect(html).toContain('(min-width: 1024px) 484px')
+    expect(html).toContain('(min-width: 640px) 180px')
+    expect(html).toContain('calc(100vw - 2rem)')
     expect(html).toContain('srcset=')
   })
 

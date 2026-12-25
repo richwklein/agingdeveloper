@@ -74,7 +74,10 @@ gtag('config', ${JSON.stringify(analyticsId)});`}
       </>
     ) : null}
   </head>
-  <body class="flex min-h-dvh flex-col bg-primary-contrast text-fg-light dark:bg-primary-dark dark:text-fg-light">
+  <body
+    id="top"
+    class="flex min-h-dvh flex-col bg-primary-contrast text-fg-light dark:bg-primary-dark dark:text-fg-light"
+  >
     <PageHeader site={site} class:list={['mb-8']} />
     <main class="container mx-auto grow px-4 xl:max-w-(--breakpoint-xl)">
       <slot />
