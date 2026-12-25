@@ -53,6 +53,7 @@
     "eslint-plugin-simple-import-sort": "^14.0.0",
     "feed": "^6.0.0",
     "fuse.js": "^7.5.0",
+    "happy-dom": "^21.0.4",
     "license-report": "^6.8.6",
     "mdast-util-to-string": "^4.0.0",
     "mime": "^4.1.2",

@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components'
 ---
 
 <theme-switcher>
-  <div class="relative">
+  <div class="relative noscript:hidden">
     <div class="pointer-events-none absolute top-1/2 left-3 z-10 -translate-y-1/2">
       <Icon name="bi:display" data-theme-icon="system" class:list={['text-icon-muted h-5 w-5']} />
       <Icon name="bi:sun" data-theme-icon="light" class:list={['text-icon-muted hidden h-5 w-5']} />

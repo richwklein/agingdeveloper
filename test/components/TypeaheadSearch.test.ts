@@ -64,4 +64,36 @@ describe('typeaheadSearch', () => {
     expect(html).toContain('test-class')
     expect(html).toContain('focus:ring-secondary-light')
   })
+
+  test('uses native search semantics with a popover results list', async () => {
+    const html = await render()
+    const list = html.match(/<ul[^>]*data-search-result[^>]*>/)?.[0] ?? ''
+    const listId = list.match(/\bid="([^"]+)"/)?.[1]
+
+    expect(html).toContain('<search')
+    expect(html).toContain('type="search"')
+    expect(list).toContain('popover="manual"')
+    expect(listId).toBeTruthy()
+    expect(html).toContain(`aria-controls="${listId}"`)
+    expect(html).toContain('aria-live="polite"')
+  })
+
+  test('gives each instance a distinct list id', async () => {
+    const first = (await render()).match(/<ul[^>]*\bid="([^"]+)"/)?.[1]
+    const second = (await render()).match(/<ul[^>]*\bid="([^"]+)"/)?.[1]
+
+    expect(first).toBeTruthy()
+    expect(second).toBeTruthy()
+    expect(first).not.toBe(second)
+  })
+
+  test('animates the list open and hides the control without scripting', async () => {
+    const html = await render()
+    const list = html.match(/<ul[^>]*data-search-result[^>]*>/)?.[0] ?? ''
+
+    expect(list).toContain('open:opacity-100')
+    expect(list).toContain('starting:open:opacity-0')
+    expect(list).not.toMatch(/class="([^"]* )?hidden[ "]/)
+    expect(html).toMatch(/<typeahead-search[^>]*class="[^"]*noscript:hidden/)
+  })
 })
