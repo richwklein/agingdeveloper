@@ -212,4 +212,91 @@ describe('typeahead search element', () => {
     await expect(el.loadFuse()).rejects.toThrow('500')
     expect(el.fusePromise).toBeUndefined()
   })
+
+  test('announces a single result in the singular', async () => {
+    await type('rocket')
+
+    expect(status.textContent).toBe('1 result')
+  })
+
+  test('focusing the input reruns the search and reopens the list', async () => {
+    await type('alpha')
+    ul.hidePopover()
+    vi.mocked(ul.showPopover).mockClear()
+
+    input.dispatchEvent(new FocusEvent('focus'))
+    await vi.waitFor(() => expect(ul.showPopover).toHaveBeenCalled())
+
+    expect(isOpen()).toBe(true)
+  })
+
+  test('mousedown on the results keeps focus in the input', () => {
+    const event = new MouseEvent('mousedown', { bubbles: true, cancelable: true })
+    ul.dispatchEvent(event)
+
+    expect(event.defaultPrevented).toBe(true)
+  })
+
+  test('arrow down from the input opens a closed list on the first result', async () => {
+    await type('alpha')
+    ul.hidePopover()
+
+    const event = key(input, 'ArrowDown')
+
+    expect(event.defaultPrevented).toBe(true)
+    expect(isOpen()).toBe(true)
+    expect(document.activeElement).toBe(ul.querySelector('a'))
+  })
+
+  test('arrow down on the last result stays put without scrolling the page', async () => {
+    await type('alpha')
+    const last = Array.from(ul.querySelectorAll('a')).at(-1) as HTMLAnchorElement
+    last.focus()
+
+    const event = key(last, 'ArrowDown')
+
+    expect(event.defaultPrevented).toBe(true)
+    expect(document.activeElement).toBe(last)
+  })
+
+  test('escape from the input closes the list without moving focus', async () => {
+    await type('alpha')
+    input.focus()
+
+    const event = key(input, 'Escape')
+
+    expect(event.defaultPrevented).toBe(true)
+    expect(isOpen()).toBe(false)
+    expect(document.activeElement).toBe(input)
+  })
+
+  test('other keys are left to the browser', async () => {
+    await type('alpha')
+
+    expect(key(input, 'a').defaultPrevented).toBe(false)
+  })
+
+  test('navigation keys outside the input and results are ignored', async () => {
+    await type('alpha')
+
+    expect(key(status, 'ArrowDown').defaultPrevented).toBe(false)
+  })
+
+  test('search does nothing without an input and results list', async () => {
+    const bare = document.createElement('typeahead-search') as TypeaheadSearchElement
+    document.body.append(bare)
+
+    await bare.search()
+
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
+
+  test('removes listeners on disconnect', async () => {
+    el.remove()
+    input.value = 'alpha'
+    input.dispatchEvent(new Event('input'))
+    await new Promise((resolve) => setTimeout(resolve, 0))
+
+    expect(fetchMock).not.toHaveBeenCalled()
+  })
 })

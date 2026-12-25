@@ -85,6 +85,15 @@ describe('scrollTop element', () => {
     expect(el.hasAttribute('data-revealed')).toBe(false)
   })
 
+  test('does not observe when unsupported and the sentinel is missing', () => {
+    stubSupports(false)
+    const el = document.createElement('scroll-top')
+    el.innerHTML = '<a href="#top">top</a>'
+    document.body.append(el)
+
+    expect(observerCount).toBe(0)
+  })
+
   test('disconnects the observer on removal', () => {
     stubSupports(false)
     mount().remove()
