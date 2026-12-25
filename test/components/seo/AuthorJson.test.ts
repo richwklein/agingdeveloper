@@ -1,5 +1,6 @@
 import AuthorJson from '@components/seo/AuthorJson.astro'
 import { getDefaultAuthor } from '@utils/author'
+import { buildUrl } from '@utils/misc'
 import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import type { CollectionEntry } from 'astro:content'
@@ -10,10 +11,12 @@ describe('authorJson', () => {
   let site: CollectionEntry<'site'>
 
   let linkedData: string
+  let avatarSrc: string
 
   beforeAll(async () => {
     site = await getDefaultSite()
     author = await getDefaultAuthor()
+    avatarSrc = author.data.avatar.src
 
     linkedData = await render(site, author)
   })
@@ -70,7 +73,9 @@ describe('authorJson', () => {
     expect(linkedData).toContain('"userInteractionCount":25')
   })
 
-  test.todo('that it contains the author avatar')
+  test('that it contains the author avatar', async () => {
+    expect(linkedData).toContain(`"image":${JSON.stringify(buildUrl(avatarSrc))}`)
+  })
 
   test('that it contains the author socials', async () => {
     expect(linkedData).toContain('"sameAs":[')
