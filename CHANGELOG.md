@@ -1,5 +1,18 @@
 # Changelog
 
+## [6.16.1](https://github.com/richwklein/agingdeveloper/compare/v6.16.0...v6.16.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* keep site header above article images during view transitions ([#1161](https://github.com/richwklein/agingdeveloper/issues/1161)) ([3350615](https://github.com/richwklein/agingdeveloper/commit/3350615502960ea695321ec15c041054057d63f5))
+
+
+### Code Refactoring
+
+* extract theme switcher and raise test coverage ([#1164](https://github.com/richwklein/agingdeveloper/issues/1164)) ([ba4b324](https://github.com/richwklein/agingdeveloper/commit/ba4b324dea630614d0a784e55dc7de969c3d26d9))
+* modernize interactive components with platform CSS and HTML features ([#1163](https://github.com/richwklein/agingdeveloper/issues/1163)) ([9b2c43c](https://github.com/richwklein/agingdeveloper/commit/9b2c43cfe3e3910986a2708ba443311ce9d344c1))
+
 ## [6.16.0](https://github.com/richwklein/agingdeveloper/compare/v6.15.10...v6.16.0) (2026-12-24)
 
 
