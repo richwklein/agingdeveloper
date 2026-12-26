@@ -1,0 +1,18 @@
+# Architecture Decision Records
+
+- [ADR-0000: Record architecture decisions](0000-record-architecture-decisions.md)
+- [ADR-0001: Publish repository content as a static site on Netlify](0001-publish-from-git-to-netlify.md)
+- [ADR-0002: Use Gatsby, React, and Material UI to learn and build the site](0002-use-gatsby-react-and-material-ui.md)
+- [ADR-0003: Use Astro, TypeScript, and Tailwind for the site](0003-use-astro-typescript-and-tailwind.md)
+- [ADR-0004: Use validated Astro collections for site content](0004-model-content-with-validated-collections.md)
+- [ADR-0005: Separate published content from code and its license](0005-separate-content-and-code-licenses.md)
+- [ADR-0006: Render full-content feeds through Astro](0006-render-full-content-feeds-with-astro.md)
+- [ADR-0007: Gate Google Analytics on production builds](0007-gate-google-analytics-on-production.md)
+- [ADR-0008: Build client search with a static Fuse index](0008-build-client-search-with-fuse.md)
+- [ADR-0009: Use Astro assets with responsive images and blur placeholders](0009-use-the-astro-asset-pipeline.md)
+- [ADR-0010: Persist a system-aware light or dark theme](0010-persist-a-system-aware-theme.md)
+- [ADR-0011: Prefer native browser interactions and document navigation](0011-prefer-native-browser-interactions.md)
+- [ADR-0012: Generate SEO and structured data from content](0012-generate-seo-from-content.md)
+- [ADR-0013: Build and deploy Netlify artifacts through GitHub Actions](0013-deploy-release-artifacts-with-actions.md)
+- [ADR-0014: Align tooling and releases with the Astro repository template](0014-align-tooling-and-releases-with-templates.md)
+- [ADR-0015: Test rendered Astro output and client behavior with Vitest](0015-test-astro-rendering-and-client-behavior.md)
