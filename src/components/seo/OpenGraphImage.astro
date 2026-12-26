@@ -10,11 +10,9 @@
  */
 import { buildUrl } from '@utils/misc'
 import type { ImageMetadata } from 'astro'
-import type { CollectionEntry } from 'astro:content'
 import mime from 'mime'
 
 interface Props {
-  site: CollectionEntry<'site'>
   image: ImageMetadata
   imageAlt: string
 }

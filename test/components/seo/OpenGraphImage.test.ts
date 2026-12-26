@@ -1,15 +1,11 @@
 import OpenGraphImage from '@components/seo/OpenGraphImage.astro'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
-import type { CollectionEntry } from 'astro:content'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 describe('openGraphImage', () => {
-  let site: CollectionEntry<'site'>
   let headers: string | undefined
 
   beforeAll(async () => {
-    site = await getDefaultSite()
     headers = await render()
   })
 
@@ -23,7 +19,6 @@ describe('openGraphImage', () => {
     const container = await AstroContainer.create()
     return await container.renderToString(OpenGraphImage, {
       props: {
-        site: site,
         image: image,
         imageAlt: 'Image',
       },

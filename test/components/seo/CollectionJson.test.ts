@@ -1,15 +1,11 @@
 import CollectionJson from '@components/seo/CollectionJson.astro'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
-import type { CollectionEntry } from 'astro:content'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 describe('collectionJson', () => {
-  let site: CollectionEntry<'site'>
   let linkedData: string
 
   beforeAll(async () => {
-    site = await getDefaultSite()
     linkedData = await render()
   })
 
@@ -23,7 +19,6 @@ describe('collectionJson', () => {
           { name: 'First Article', path: '/article/first' },
           { name: 'Second Article', path: '/article/second' },
         ],
-        site: site,
       },
     })
   }

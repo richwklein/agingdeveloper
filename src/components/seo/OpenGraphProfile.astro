@@ -6,7 +6,7 @@
  * @return {Function} an Astro component factory function.
  *
  * @example
- * <OpenGraphProfile author={author} site={site} />
+ * <OpenGraphProfile author={author} />
  */
 import type { CollectionEntry } from 'astro:content'
 
@@ -15,21 +15,19 @@ import OpenGraphImage from './OpenGraphImage.astro'
 
 interface Props {
   author: CollectionEntry<'author'>
-  site: CollectionEntry<'site'>
 }
 
-const { author, site } = Astro.props
+const { author } = Astro.props
 ---
 
 <OpenGraphCore
-  site={site}
   title={author.data.name}
   description={author.data.tagline}
   path={`/author/${author.id}`}
   type={'profile'}
 />
 
-<OpenGraphImage site={site} image={author.data.avatar} imageAlt={author.data.name} />
+<OpenGraphImage image={author.data.avatar} imageAlt={author.data.name} />
 <meta property="profile:first_name" content={author.data.givenName} />
 <meta property="profile:last_name" content={author.data.familyName} />
 <meta property="profile:username" content={`${author.id}`} />

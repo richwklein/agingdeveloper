@@ -1,6 +1,5 @@
 ---
 import { buildUrl } from '@utils/misc'
-import type { CollectionEntry } from 'astro:content'
 
 /**
  * @name SeoBasic
@@ -12,7 +11,6 @@ import type { CollectionEntry } from 'astro:content'
  * <SeoBasic title={article.data.title} description={article.data.description} />
  */
 interface Props {
-  site: CollectionEntry<'site'>
   title: string
   description: string
   path?: string

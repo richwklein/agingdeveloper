@@ -1,31 +1,27 @@
 import AuthorJson from '@components/seo/AuthorJson.astro'
 import { getDefaultAuthor } from '@utils/author'
 import { buildUrl } from '@utils/misc'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import type { CollectionEntry } from 'astro:content'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 describe('authorJson', () => {
   let author: CollectionEntry<'author'>
-  let site: CollectionEntry<'site'>
 
   let linkedData: string
   let avatarSrc: string
 
   beforeAll(async () => {
-    site = await getDefaultSite()
     author = await getDefaultAuthor()
     avatarSrc = author.data.avatar.src
 
-    linkedData = await render(site, author)
+    linkedData = await render(author)
   })
 
-  const render = async (site: CollectionEntry<'site'>, author: CollectionEntry<'author'>) => {
+  const render = async (author: CollectionEntry<'author'>) => {
     const container = await AstroContainer.create()
     return await container.renderToString(AuthorJson, {
       props: {
-        site: site,
         author: author,
         writeCount: 25,
       },
@@ -55,7 +51,7 @@ describe('authorJson', () => {
   test('that it contains the date modified when different from published', async () => {
     const modifiedAuthor = await getDefaultAuthor()
     modifiedAuthor.data.modified = new Date('2024-12-21')
-    const linkedData = await render(site, modifiedAuthor)
+    const linkedData = await render(modifiedAuthor)
 
     expect(linkedData).toContain(`"dateModified":"${modifiedAuthor.data.modified?.toISOString()}"`)
   })

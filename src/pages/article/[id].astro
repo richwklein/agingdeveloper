@@ -64,22 +64,16 @@ const recent = await getArticles(5, article.id)
 
 <Layout site={site}>
   <Fragment slot="seo">
-    <SeoBasic title={data.title} description={data.description} path={path} site={site} />
-    <OpenGraphArticle article={article} site={site} />
+    <SeoBasic title={data.title} description={data.description} path={path} />
+    <OpenGraphArticle article={article} />
     <TwitterCard
-      site={site}
       title={data.title}
       description={data.description}
       image={data.featured.image}
       imageAlt={data.title}
       author={author}
     />
-    <ArticleJson
-      article={article}
-      author={author}
-      wordCount={frontmatter.readTime.words}
-      site={site}
-    />
+    <ArticleJson article={article} author={author} wordCount={frontmatter.readTime.words} />
     <BreadcrumbJson
       site={site}
       crumbs={[

@@ -8,10 +8,9 @@
  * @return {Function} an Astro component factory function.
  *
  * @example
- * <CollectionJson name="Code" path="/category/code" items={items} site={site} />
+ * <CollectionJson name="Code" path="/category/code" items={items} />
  */
 import { buildUrl } from '@utils/misc'
-import type { CollectionEntry } from 'astro:content'
 
 interface Props {
   name: string
@@ -20,7 +19,6 @@ interface Props {
     name: string
     path: string
   }[]
-  site: CollectionEntry<'site'>
 }
 
 const { name, path, items } = Astro.props
