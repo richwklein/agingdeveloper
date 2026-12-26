@@ -1,0 +1,95 @@
+---
+title: 'When a Guest Post Becomes a Marketing Campaign'
+description: 'A guest article led me to 376 pull requests across 373 repositories in a week. I wanted to see how other maintainers handled the product links.'
+author: richwklein
+featured:
+  image: alexander-philipp-VtyuftS0r-Q-unsplash.jpg
+  author:
+    name: Alexander Philipp
+    url: https://unsplash.com/@alexphily
+  site:
+    name: Unsplash
+    url: https://unsplash.com/photos/mailboxes-stand-in-a-grassy-field-with-a-village-background-VtyuftS0r-Q
+tags:
+  - guest-authors
+  - ai
+  - github
+  - community
+  - publishing
+category: development
+published: '2026-12-26'
+---
+
+In 2020, I added [support for guest authors](/article/2020-08-22-guest-authors) to this site. Earlier this month I received a pull request that made me realize I'd left something out of the instructions.
+
+On December 15, Zuch Huang (`laotoutou` on GitHub) opened [pull request #1132](https://github.com/richwklein/agingdeveloper/pull/1132). His article covered a problem you can run into when testing a website. If all you check is whether the server returns an HTTP 200, your test can pass even if you get the wrong article back.
+
+Huang had included a screenshot, an author entry, and an avatar along with the article. He'd also included a link to Cloudbrowser, a commercial browser service he said he worked on.
+
+## Five Guest Articles
+
+In a little over two hours and twenty minutes on December 15, Huang submitted guest articles to five sites, including mine.
+
+The five articles covered different topics. All five submissions mentioned Cloudbrowser and the use of Codex. In the [BangPypers pull request](https://github.com/pythonindia/bangalore.python.org.in/pull/119/files), the link to Cloudbrowser was in his author profile.
+
+Just over a minute after submitting the Python article to BangPypers, Huang [proposed a change to ProPublica's guide for reporters](https://github.com/propublica/collaborative-playbook/pull/1). The example in that one was hosted by Spreadsheet to App, another product he said he worked on.
+
+I found six pull requests mentioning Spreadsheet to App in the same time frame. That brought the count to **11 pull requests in that stretch**.
+
+For the full day I found 42 pull requests in 42 repositories. Eighteen mentioned Cloudbrowser and 24 mentioned Spreadsheet to App.
+
+For the week of December 9 through 15, I counted 376 pull requests across 373 repositories. I searched GitHub for public pull requests that mentioned either product in the description, kept the ones `laotoutou` opened, and counted each once. Those figures are minimums since the search misses anything that didn't name either product.
+
+## What Other Maintainers Did
+
+The [Quire documentation team](https://github.com/thegetty/quire-docs/pull/830#issuecomment-7718708219) closed one of Huang's pull requests as marketing spam. On December 14, the day before Huang submitted his article here, [`lissy93` pointed out on a Cappa pull request](https://github.com/tim-richter/cappa/pull/364#discussion_r4917028220) that the link went to Huang's own site. [Tim Richter replied](https://github.com/tim-richter/cappa/pull/364#discussion_r4925839090) that he'd assumed it was a familiar platform and had since changed the documentation.
+
+What caught my eye in that Cappa comment was the estimate of "500+ PRs in the last few days." I didn't verify that figure, but I did find an example my search missed.
+
+In [Jint's migration guide](https://github.com/sebastienros/jint/pull/4895#pullrequestreview-6429879380), the sample code tried to click a Save button on `example.org`. There isn't one. Huang supplied a page with a button so the example would actually run. The reviewer wanted the fix and asked him to take out the paragraph about Cloudbrowser. [Huang made the changes](https://github.com/sebastienros/jint/pull/4895#issuecomment-7886291026) and the reviewer merged the pull request.
+
+Huang opened [the Jint pull request](https://github.com/sebastienros/jint/pull/4895) on December 14. It fell within my date range, but the description didn't mention either product. That left it out of my counts.
+
+![My search found 376 public pull requests by Huang mentioning Cloudbrowser or Spreadsheet to App in their descriptions from December 9 through 15, 2026 (UTC). Daily counts were 15, 21, 57, 91, 67, 83, and 42, peaking on December 12.](./daily-pull-requests.png)
+
+## Using AI
+
+People have been using guest posts to promote products for years. AI makes it easier to deal with the differences in how each site stores and publishes its articles.
+
+When Huang submitted his article, my instructions still told guest authors to create a YAML file. He'd added his entry to `content/data/author.json`, right where it belonged.
+
+I [use coding assistants myself](/article/2026-05-23-repo-template-experience). I could ask one to "look at how this site loads author information and add my bio." I could use that same prompt in a dozen repos even if each site stored its author information differently.
+
+Huang said he used Codex to help write the article and check the example. I don't know how much of the rest, if any, he automated. On my end, I still had to read the article, look at the example, and check the links.
+
+The [Godot maintainers](https://godotengine.org/article/contribution-policy-2026/) described a similar problem when they changed their contribution guidelines in June. AI had made it easier to submit a change. It still took about as much work to review one, and they had the same number of reviewers.
+
+It's easy to miss the pattern when you're looking at your own repo. In 370 of the 373 repositories, including mine, the search turned up just one pull request.
+
+## Why I Closed the Pull Request
+
+Huang had figured out where all the files went in my repo, but nothing in the article suggested he'd written it with The Aging Developer or its readers in mind.
+
+I'm fine with someone using AI to help write a guest article. What bothered me was the link to Cloudbrowser and how many other maintainers he'd approached to promote the same product. To me, the guest post was part of a mass marketing campaign. I considered it spam and closed the pull request.
+
+## Updating the Guidelines
+
+I updated the [guest-author guide](/article/2020-08-22-guest-authors) and [contributing instructions](https://github.com/richwklein/agingdeveloper/blob/main/CONTRIBUTING.md#guest-authors). Guest articles can't promote or link to products or services you or your employer offer.
+
+I also made it clear that I'll close pull requests that are part of a mass marketing campaign. Writing a different article for each site doesn't change that.
+
+The guide still described the Gatsby version of the site, so I [updated it for Astro](https://github.com/richwklein/agingdeveloper/pull/1143) while I was at it.
+
+## Guest Authors
+
+_I used this [photo by Aaron Burden](https://unsplash.com/photos/fountain-pen-on-black-lined-paper-y02jEX_B0O0) when I first invited guest authors to write for the site in 2020._
+
+![A fountain pen touching a line of handwritten text on a notebook page.](../../2020/08-22-guest-authors/aaron-burden-y02jEX_B0O0-unsplash.jpg)
+
+I'm still interested in publishing guest articles. If it took you two days to track down a bug and one line of code to fix it, I'd like to read about those two days.
+
+Where did you look first and why? What finally convinced you to look somewhere else? Those are the details I'd miss if all I saw was the pull request.
+
+When I wrote about [why I called this site The Aging Developer](/article/2020-09-13-why-aging-developer), I wondered whether I could keep writing code until I retired. If you've had to decide between staying in a technical role and going into management, I'd like to hear how you made that choice and whether you'd make it again.
+
+If you've got an idea you'd like to talk over, send me a few sentences about it using one of the social links on [my author page](/author/richwklein). If you've already written the article, the [guest-author guide](/article/2020-08-22-guest-authors#contributing-content) explains what to include when you [open a pull request](https://github.com/richwklein/agingdeveloper/compare).
