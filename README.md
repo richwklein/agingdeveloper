@@ -52,6 +52,7 @@ pnpm run clean          # remove .astro, dist, and node_modules
 
 ## Documentation
 
+- [`docs/architecture/`](./docs/architecture/index.md): architecture decision records covering the site's choices, alternatives, and tradeoffs. Consult the decision index and individual records only when applicable to the task; agents should not load the set at session startup.
 - [`CONTRIBUTING.md`](./CONTRIBUTING.md): commit and branch conventions, the guest author policy, content and code guidelines, and maintainer notes on build settings and dependency updates.
 - [`CHANGELOG.md`](./CHANGELOG.md): release notes that release-please generates from commit messages.
 - [`SECURITY.md`](./SECURITY.md): how to report a security vulnerability privately.

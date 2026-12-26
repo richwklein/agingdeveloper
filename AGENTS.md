@@ -2,6 +2,14 @@
 
 These instructions apply to any agent (Claude Code, Copilot, etc.) working in repositories generated from `repo-template-astro`.
 
+## Architecture decision records
+
+ADRs under `docs/architecture/decisions/` are task-specific reference material. Do not load them into context at session startup or read the whole directory by default.
+
+When a task evaluates or changes an architectural choice, or explicitly references an ADR, scan the [decision index](docs/architecture/decisions/index.md) for applicable titles, then read only the relevant records. Follow links to additional records only when needed to resolve a constraint or supersession. Check each record's status: Proposed drafts provide context, not approved requirements.
+
+Skip ADR discovery for routine article or quote updates, formatting, and isolated fixes that do not affect an architectural decision. Use plain links for discovery; do not add automatic imports of ADR contents to agent instruction files.
+
 ## Toolchain
 
 - Node.js (version pinned in `.tool-versions`)

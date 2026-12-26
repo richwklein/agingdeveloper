@@ -57,12 +57,11 @@ Write with the readers of The Aging Developer in mind. Guest articles can't prom
 
 ### Build variables
 
-The workflows use two GitHub Actions repository variables:
+The workflows use one GitHub Actions repository variable:
 
-- `SITE_ORIGIN`: Canonical site origin used for Astro's `site` setting, sitemap generation, and other absolute URLs.
 - `ANALYTICS_TRACKING_ID`: Analytics tracking id made available to the build.
 
-The reusable build workflow at [`.github/workflows/code-build.yaml`](./.github/workflows/code-build.yaml) also accepts a `deploy-context` input. That input controls production-only behavior in the app:
+The reusable build workflow at [`.github/workflows/build-artifact.yaml`](./.github/workflows/build-artifact.yaml) also accepts a `deploy-context` input. That input sets the site origin used for Astro's `site` setting, the sitemap, and other absolute URLs, and controls production-only behavior in the app:
 
 - [`.github/workflows/deploy-preview.yaml`](./.github/workflows/deploy-preview.yaml) builds with `deploy-context: deploy-preview`
 - [`.github/workflows/deploy-release.yaml`](./.github/workflows/deploy-release.yaml) builds with `deploy-context: production`
@@ -76,10 +75,9 @@ The Netlify deploy workflows also require two GitHub Actions repository secrets:
 
 These secrets are used by [`.github/workflows/deploy-preview.yaml`](./.github/workflows/deploy-preview.yaml) and [`.github/workflows/deploy-release.yaml`](./.github/workflows/deploy-release.yaml).
 
-For local runs, the site origin falls back to `http://localhost:4321` and the deploy context falls back to `dev`. To build locally with production-only behavior enabled:
+For local runs, the deploy context falls back to `dev`, which sets the site origin to `http://localhost:4321`. Any other deploy context uses `https://agingdeveloper.com`. To build locally with production-only behavior enabled:
 
 ```shell
-SITE_ORIGIN=https://agingdeveloper.com \
 ANALYTICS_TRACKING_ID=G-XXXXXXXXXX \
 DEPLOY_CONTEXT=production \
 pnpm run build
