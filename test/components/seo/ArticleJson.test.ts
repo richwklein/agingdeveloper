@@ -2,7 +2,6 @@ import ArticleJson from '@components/seo/ArticleJson.astro'
 import { getArticleById } from '@utils/article'
 import { getDefaultAuthor } from '@utils/author'
 import { buildUrl } from '@utils/misc'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import type { CollectionEntry } from 'astro:content'
 import { beforeAll, describe, expect, test } from 'vitest'
@@ -10,20 +9,17 @@ import { beforeAll, describe, expect, test } from 'vitest'
 describe('articleJson', () => {
   let article: CollectionEntry<'article'> | undefined
   let author: CollectionEntry<'author'>
-  let site: CollectionEntry<'site'>
 
   let linkedData: string
 
   beforeAll(async () => {
-    site = await getDefaultSite()
     article = await getArticleById('mock-article-1')
     author = await getDefaultAuthor()
 
-    linkedData = await render(site, author, article)
+    linkedData = await render(author, article)
   })
 
   const render = async (
-    site: CollectionEntry<'site'>,
     author: CollectionEntry<'author'>,
     article?: CollectionEntry<'article'>
   ) => {
@@ -34,7 +30,6 @@ describe('articleJson', () => {
     const container = await AstroContainer.create()
     return await container.renderToString(ArticleJson, {
       props: {
-        site: site,
         article: article,
         author: author,
         wordCount: 100,
@@ -77,7 +72,7 @@ describe('articleJson', () => {
 
   test('that it contains the date modified when different from published', async () => {
     const modifiedArticle = await getArticleById('mock-article-with-modified')
-    const linkedData = await render(site, author, modifiedArticle)
+    const linkedData = await render(author, modifiedArticle)
 
     expect(linkedData).toContain(
       `"dateModified":"${modifiedArticle?.data.modified?.toISOString()}"`

@@ -1,19 +1,17 @@
 import OpenGraphArticle from '@components/seo/OpenGraphArticle.astro'
 import { buildUrl } from '@utils/misc'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import type { CollectionEntry } from 'astro:content'
 import { getEntry } from 'astro:content'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 describe('openGraphArticle', () => {
-  let site: CollectionEntry<'site'>
   let article: CollectionEntry<'article'>
   let modified: CollectionEntry<'article'>
 
   const render = async (entry: CollectionEntry<'article'>) => {
     const container = await AstroContainer.create()
-    return await container.renderToString(OpenGraphArticle, { props: { article: entry, site } })
+    return await container.renderToString(OpenGraphArticle, { props: { article: entry } })
   }
 
   const withImage = (entry: CollectionEntry<'article'>): CollectionEntry<'article'> => {
@@ -25,7 +23,6 @@ describe('openGraphArticle', () => {
   }
 
   beforeAll(async () => {
-    site = await getDefaultSite()
     article = withImage((await getEntry('article', 'mock-article-1'))!)
     modified = withImage((await getEntry('article', 'mock-article-with-modified'))!)
   })

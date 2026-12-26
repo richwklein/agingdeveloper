@@ -1,19 +1,16 @@
 import TwitterCard from '@components/seo/TwitterCard.astro'
 import { getDefaultAuthor } from '@utils/author'
 import { buildUrl } from '@utils/misc'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import type { CollectionEntry } from 'astro:content'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 describe('twitterCard', () => {
   let author: CollectionEntry<'author'>
-  let site: CollectionEntry<'site'>
   let image: ImageMetadata
   let content: string
 
   beforeAll(async () => {
-    site = await getDefaultSite()
     author = await getDefaultAuthor()
     image = {
       src: 'https://example.com/image.jpg',
@@ -22,11 +19,10 @@ describe('twitterCard', () => {
       height: 630,
     }
 
-    content = await render(site, author, image, 'Test Image Alt')
+    content = await render(author, image, 'Test Image Alt')
   })
 
   const render = async (
-    site: CollectionEntry<'site'>,
     author?: CollectionEntry<'author'>,
     image?: ImageMetadata,
     imageAlt?: string
@@ -34,7 +30,6 @@ describe('twitterCard', () => {
     const container = await AstroContainer.create()
     return await container.renderToString(TwitterCard, {
       props: {
-        site: site,
         title: 'Test Title',
         description: 'Test Description',
         image: image,
@@ -67,18 +62,18 @@ describe('twitterCard', () => {
 
   test('that it contains the author twitter username', async () => {
     const twitterAuthor = { ...author, data: { ...author.data, twitterUsername: '@faker' } }
-    const result = await render(site, twitterAuthor)
+    const result = await render(twitterAuthor)
     expect(result).toContain('<meta name="twitter:creator" content="@faker">')
   })
 
   test('that it omits the creator when the author has no twitter username', async () => {
     const noTwitterAuthor = { ...author, data: { ...author.data, twitterUsername: undefined } }
-    const result = await render(site, noTwitterAuthor)
+    const result = await render(noTwitterAuthor)
     expect(result).not.toContain('<meta name="twitter:creator"')
   })
 
   test('that a basic card', async () => {
-    const result = await render(site)
+    const result = await render()
     expect(result).toContain('<meta name="twitter:title" content="Test Title">')
     expect(result).toContain('<meta name="twitter:description" content="Test Description">')
     expect(result).not.toContain('<meta name="twitter:image"')

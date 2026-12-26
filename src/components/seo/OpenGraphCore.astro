@@ -1,6 +1,5 @@
 ---
 import { buildUrl } from '@utils/misc'
-import type { CollectionEntry } from 'astro:content'
 
 /**
  * @name OpenGraphCore
@@ -14,7 +13,6 @@ import type { CollectionEntry } from 'astro:content'
 export type OpenGraphType = 'website' | 'article' | 'profile'
 
 interface Props {
-  site: CollectionEntry<'site'>
   type: OpenGraphType
   title: string
   description: string

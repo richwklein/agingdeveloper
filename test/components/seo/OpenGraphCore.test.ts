@@ -1,17 +1,12 @@
 import OpenGraphCore from '@components/seo/OpenGraphCore.astro'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
-import type { CollectionEntry } from 'astro:content'
 import { beforeAll, describe, expect, test } from 'vitest'
 
 describe('openGraphCore', () => {
   type RenderOptions = { type?: string; path?: string }
-
-  let site: CollectionEntry<'site'>
   let headers: string | undefined
 
   beforeAll(async () => {
-    site = await getDefaultSite()
     headers = await render()
   })
 
@@ -19,7 +14,6 @@ describe('openGraphCore', () => {
     const container = await AstroContainer.create()
     return await container.renderToString(OpenGraphCore, {
       props: {
-        site: site,
         title: 'Title',
         description: 'Description',
         path: path,

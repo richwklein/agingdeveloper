@@ -32,15 +32,14 @@ const latest = await getLatestQuote()
   <Font cssVariable="--font-gaegu" preload slot="preload" />
   <link rel="preload" as="image" href={chalkboard.src} fetchpriority="high" slot="preload" />
   <Fragment slot="seo">
-    <SeoBasic title={data.title} description={data.tagline} site={site} />
-    <OpenGraphCore site={site} title={data.title} description={data.tagline} type="website" />
-    <OpenGraphImage site={site} image={data.avatar} imageAlt={data.title} />
+    <SeoBasic title={data.title} description={data.tagline} />
+    <OpenGraphCore title={data.title} description={data.tagline} type="website" />
+    <OpenGraphImage image={data.avatar} imageAlt={data.title} />
     <TwitterCard
       title={data.title}
       description={data.tagline}
       image={data.avatar}
       imageAlt={data.title}
-      site={site}
     />
     <BreadcrumbJson site={site} />
     <SiteJson site={site} />

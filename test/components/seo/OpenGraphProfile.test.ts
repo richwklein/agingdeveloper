@@ -1,6 +1,5 @@
 import OpenGraphProfile from '@components/seo/OpenGraphProfile.astro'
 import { getDefaultAuthor } from '@utils/author'
-import { getDefaultSite } from '@utils/site'
 import { experimental_AstroContainer as AstroContainer } from 'astro/container'
 import { beforeAll, describe, expect, test } from 'vitest'
 
@@ -9,13 +8,12 @@ describe('openGraphProfile', () => {
   let html: string
 
   beforeAll(async () => {
-    const site = await getDefaultSite()
     const entry = await getDefaultAuthor()
     const avatar = { src: '/avatar.jpg', width: 400, height: 400, format: 'jpg' as const }
     author = { ...entry, data: { ...entry.data, avatar } }
 
     const container = await AstroContainer.create()
-    html = await container.renderToString(OpenGraphProfile, { props: { author, site } })
+    html = await container.renderToString(OpenGraphProfile, { props: { author } })
   })
 
   test('that it has the profile type', () => {
