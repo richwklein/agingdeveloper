@@ -1,5 +1,17 @@
 # Changelog
 
+## [6.17.0](https://github.com/richwklein/agingdeveloper/compare/v6.16.1...v6.17.0) (2026-12-26)
+
+
+### Features
+
+* add article on guest post marketing campaigns ([#1167](https://github.com/richwklein/agingdeveloper/issues/1167)) ([ea60955](https://github.com/richwklein/agingdeveloper/commit/ea60955fd8ceb0b7687e3a878a3dea74952dff9a))
+
+
+### Code Refactoring
+
+* remove unused site prop from SEO components ([#1165](https://github.com/richwklein/agingdeveloper/issues/1165)) ([f8dfb46](https://github.com/richwklein/agingdeveloper/commit/f8dfb4695d955d804915103a38e38f866e36f968))
+
 ## [6.16.1](https://github.com/richwklein/agingdeveloper/compare/v6.16.0...v6.16.1) (2026-12-25)
 
 
