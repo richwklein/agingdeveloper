@@ -37,7 +37,7 @@ If the signature line is missing, the commit will be rejected at merge by the ru
 
 Guest articles that fit the theme of the site are welcome. Open a pull request with the article and an author entry, and I'll review it before deciding whether to publish it. The [guest authors article](https://agingdeveloper.com/article/2020-08-22-guest-authors) explains where each file goes.
 
-Guest articles can't promote the author's own products or services, or their employer's, and that includes linking to them. I'll close pull requests that do.
+Write with the readers of The Aging Developer in mind. Guest articles can't promote or link to products or services you or your employer offer. I also don't accept submissions that I consider a part of a mass marketing campaign. I'll close pull requests that violate either rule.
 
 ## Content guidelines
 
