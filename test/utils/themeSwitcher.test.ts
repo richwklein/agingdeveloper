@@ -8,6 +8,10 @@ const mount = (html: string) => {
   document.body.appendChild(template.content)
 }
 
+const denyStorage = () => {
+  throw new DOMException('Storage is blocked', 'SecurityError')
+}
+
 const markup = `
   <theme-switcher>
     <span data-theme-icon="system"></span>
@@ -80,6 +84,41 @@ describe('themeSwitcher', () => {
     systemDark = true
     mount(markup)
 
+    expect(isDark()).toBe(true)
+  })
+
+  test('that a blocked storage read falls back to the system preference', () => {
+    vi.stubGlobal('localStorage', { getItem: denyStorage })
+    systemDark = true
+    mount(markup)
+
+    expect(select().value).toBe('system')
+    expect(icon('system').classList.contains('hidden')).toBe(false)
+    expect(isDark()).toBe(true)
+    changeSystemTheme(false)
+    expect(isDark()).toBe(false)
+  })
+
+  test('that an explicit theme survives system changes when storage writes fail', () => {
+    vi.stubGlobal('localStorage', { getItem: () => null, setItem: denyStorage })
+    mount(markup)
+    choose('dark')
+
+    expect(isDark()).toBe(true)
+    expect(icon('dark').classList.contains('hidden')).toBe(false)
+    changeSystemTheme(true)
+    changeSystemTheme(false)
+    expect(isDark()).toBe(true)
+  })
+
+  test('that system changes apply even if the old preference cannot be removed', () => {
+    vi.stubGlobal('localStorage', { getItem: () => 'dark', removeItem: denyStorage })
+    mount(markup)
+    choose('system')
+
+    expect(isDark()).toBe(false)
+    expect(icon('system').classList.contains('hidden')).toBe(false)
+    changeSystemTheme(true)
     expect(isDark()).toBe(true)
   })
 

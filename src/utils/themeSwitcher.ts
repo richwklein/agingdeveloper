@@ -4,6 +4,7 @@ export class ThemeSwitcher extends HTMLElement {
   select: HTMLSelectElement | null = null
   themeIcons: Element[] = []
   mediaQuery: MediaQueryList
+  private selectedTheme?: ThemeOption
   onChangeHandler: (event: Event) => void
   onSystemThemeChangeHandler: () => void
 
@@ -22,8 +23,9 @@ export class ThemeSwitcher extends HTMLElement {
     }
 
     this.mediaQuery.addEventListener('change', this.onSystemThemeChangeHandler)
-    this.syncUi(this.getSelectedTheme())
-    this.applyTheme(this.getSelectedTheme())
+    this.selectedTheme ??= this.getSelectedTheme()
+    this.syncUi(this.selectedTheme)
+    this.applyTheme(this.selectedTheme)
   }
 
   disconnectedCallback() {
@@ -35,12 +37,12 @@ export class ThemeSwitcher extends HTMLElement {
   }
 
   getSelectedTheme(): ThemeOption {
-    const stored = localStorage.getItem('theme')
-    if (stored === 'light' || stored === 'dark') {
-      return stored
+    try {
+      const stored = localStorage.getItem('theme')
+      return stored === 'light' || stored === 'dark' ? stored : 'system'
+    } catch {
+      return 'system'
     }
-
-    return 'system'
   }
 
   onChange(event: Event) {
@@ -49,18 +51,23 @@ export class ThemeSwitcher extends HTMLElement {
       return
     }
 
-    if (selected === 'system') {
-      localStorage.removeItem('theme')
-    } else {
-      localStorage.setItem('theme', selected)
-    }
-
+    this.selectedTheme = selected
     this.applyTheme(selected)
     this.syncUi(selected)
+
+    try {
+      if (selected === 'system') {
+        localStorage.removeItem('theme')
+      } else {
+        localStorage.setItem('theme', selected)
+      }
+    } catch {
+      // The choice still applies to this page when it cannot be saved.
+    }
   }
 
   onSystemThemeChange() {
-    if (this.getSelectedTheme() === 'system') {
+    if (this.selectedTheme === 'system') {
       this.applyTheme('system')
     }
   }
