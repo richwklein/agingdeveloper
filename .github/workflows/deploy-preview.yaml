@@ -27,7 +27,7 @@ jobs:
         id: changes
         uses: ./.github/actions/detect-relevant-changes
 
-  build:
+  build-artifact:
     if: github.event.pull_request.head.repo.fork == false
     permissions:
       contents: read
@@ -43,7 +43,7 @@ jobs:
       github.actor != 'dependabot[bot]' &&
       !contains(github.event.pull_request.labels.*.name, 'no-deploy') &&
       needs.detect-changes.outputs.relevant == 'true'
-    needs: [detect-changes, build]
+    needs: [detect-changes, build-artifact]
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -66,7 +66,7 @@ jobs:
       - name: 'Download build artifact'
         uses: actions/download-artifact@v8
         with:
-          name: ${{ needs.build.outputs.artifact-name }}
+          name: ${{ needs.build-artifact.outputs.artifact-name }}
           path: dist
 
       - name: 'Deploy preview to Netlify'
