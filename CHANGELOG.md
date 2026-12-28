@@ -1,5 +1,22 @@
 # Changelog
 
+## [6.17.1](https://github.com/richwklein/agingdeveloper/compare/v6.17.0...v6.17.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* keep the theme switcher working when storage is blocked ([#1171](https://github.com/richwklein/agingdeveloper/issues/1171)) ([a622b77](https://github.com/richwklein/agingdeveloper/commit/a622b77846dd937d4d05cf64333bae3894f6fcd2))
+
+
+### Documentation
+
+* add architecture decision records ([#1169](https://github.com/richwklein/agingdeveloper/issues/1169)) ([bb19cb3](https://github.com/richwklein/agingdeveloper/commit/bb19cb3fea0bb39788c35dc0a94484493a2b3f0e))
+
+
+### Miscellaneous Chores
+
+* **quote:** add weekly quote for December 28, 2026 ([#1172](https://github.com/richwklein/agingdeveloper/issues/1172)) ([1d8eae3](https://github.com/richwklein/agingdeveloper/commit/1d8eae302590be0f9cbd099dfd35f3b8853da147))
+
 ## [6.17.0](https://github.com/richwklein/agingdeveloper/compare/v6.16.1...v6.17.0) (2026-12-26)
 
 
