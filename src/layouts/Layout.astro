@@ -49,7 +49,12 @@ const analyticsId = DEPLOY_CONTEXT === 'production' ? ANALYTICS_TRACKING_ID : ''
     <script
       is:inline
       set:html={`(() => {
-  const persistedTheme = localStorage.getItem('theme')
+  let persistedTheme = null
+  try {
+    persistedTheme = localStorage.getItem('theme')
+  } catch {
+    // When storage is blocked, follow the system preference from first paint.
+  }
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
   const useDark = persistedTheme === 'dark' || (!persistedTheme && prefersDark)
   document.documentElement.classList.toggle('dark', useDark)
