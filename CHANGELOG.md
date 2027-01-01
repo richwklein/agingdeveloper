@@ -1,5 +1,16 @@
 # Changelog
 
+## [6.17.2](https://github.com/richwklein/agingdeveloper/compare/v6.17.1...v6.17.2) (2027-01-01)
+
+
+### Miscellaneous Chores
+
+* **deps-dev:** bump @lhci/cli from 0.17.0 to 0.18.0 in the other-dependencies group ([#1180](https://github.com/richwklein/agingdeveloper/issues/1180)) ([9b7dc5d](https://github.com/richwklein/agingdeveloper/commit/9b7dc5db32b66f4176bf679648f356cdd184a235))
+* **deps-dev:** bump @vitest/eslint-plugin from 1.6.28 to 1.6.29 in the vitest group ([#1179](https://github.com/richwklein/agingdeveloper/issues/1179)) ([be87f98](https://github.com/richwklein/agingdeveloper/commit/be87f98474d2b37cb0ea45bbae1f1cfc43a03a18))
+* **deps-dev:** bump the astro group across 1 directory with 3 updates ([#1178](https://github.com/richwklein/agingdeveloper/issues/1178)) ([649e2e9](https://github.com/richwklein/agingdeveloper/commit/649e2e929e236faff283f37197c2d251bc4cfb08))
+* **deps:** bump peter-evans/create-pull-request from 8.1.4 to 8.1.5 in the third-party-actions group ([#1177](https://github.com/richwklein/agingdeveloper/issues/1177)) ([65bae5f](https://github.com/richwklein/agingdeveloper/commit/65bae5f64dc4bd75984fcbad167069b6f5099eb8))
+* **deps:** refresh lockfile ([#1175](https://github.com/richwklein/agingdeveloper/issues/1175)) ([8d835ae](https://github.com/richwklein/agingdeveloper/commit/8d835ae2d4b35a9681da06050387c9ac5da9b0db))
+
 ## [6.17.1](https://github.com/richwklein/agingdeveloper/compare/v6.17.0...v6.17.1) (2026-12-28)
 
 
